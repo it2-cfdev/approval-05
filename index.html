@@ -2,71 +2,255 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sistem Otorisasi & Auto-TTD Slip Gaji (3 Role)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sistem Otorisasi & Auto-TTD Slip Gaji</title>
   <!-- Untuk 100% offline, download pdf-lib.min.js ke folder yang sama lalu ubah src="./pdf-lib.min.js" -->
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <style>
-    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { margin: 0; background: #f1f5f9; color: #1e293b; padding: 16px; }
-    .container { max-width: 900px; margin: 12px auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
-    .header { background: #0f172a; color: #ffffff; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-    .header h1 { margin: 0; font-size: 17px; }
-    .header small { color: #94a3b8; font-size: 12px; display: block; margin-top: 2px; }
-    .content { padding: 22px; }
-    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
-    .card h3 { margin: 0 0 12px 0; font-size: 15px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
-    input[type="text"], input[type="password"], input[type="number"], select {
-      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; margin-bottom: 12px; background: #fff; font-family: inherit;
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --card: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --success-hover: #15803d;
+      --danger: #ef4444;
+      --dark: #0f172a;
     }
-    input[type="file"] { font-size: 13px; margin-bottom: 10px; width: 100%; }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+      padding: 20px 16px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--surface);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .header h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .header small { color: #94a3b8; font-size: 12px; display: block; margin-top: 3px; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .role-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f8fafc;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .content { padding: 22px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      margin: 0 0 14px 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      margin-bottom: 12px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      background: #fff;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
-    @media (max-width: 600px) { .row-2, .row-3 { grid-template-columns: 1fr; } }
-    button { padding: 10px 16px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-    .btn-primary { background: #2563eb; color: #fff; width: 100%; padding: 13px; font-size: 15px; }
-    .btn-primary:hover { background: #1d4ed8; }
-    .btn-primary:disabled, .btn-success:disabled { background: #94a3b8; cursor: not-allowed; }
-    .btn-success { background: #16a34a; color: #fff; width: 100%; padding: 13px; font-size: 15px; }
-    .btn-success:hover { background: #15803d; }
-    .btn-dark { background: #0f172a; color: #fff; width: 100%; padding: 12px; font-size: 14px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+
+    button {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s, background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    button:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--primary); color: #fff; width: 100%; font-size: 15px; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-primary:disabled, .btn-success:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
+
+    .btn-success { background: var(--success); color: #fff; width: 100%; font-size: 15px; }
+    .btn-success:hover { background: var(--success-hover); }
+
+    .btn-dark { background: var(--dark); color: #fff; width: 100%; }
     .btn-dark:hover { background: #334155; }
-    .btn-secondary { background: #e2e8f0; color: #1e293b; font-size: 13px; padding: 8px 12px; }
+
+    .btn-secondary { background: #e2e8f0; color: #1e293b; font-size: 13px; min-height: 38px; padding: 8px 12px; }
     .btn-secondary:hover { background: #cbd5e1; }
-    .btn-outline { background: #fff; border: 1px solid #2563eb; color: #2563eb; width: 100%; margin-bottom: 8px; }
+
+    .btn-outline { background: #fff; border: 1px solid var(--primary); color: var(--primary); width: 100%; }
     .btn-outline:hover { background: #eff6ff; }
-    .btn-danger { background: #ef4444; color: #fff; font-size: 12px; padding: 6px 10px; }
+
+    .btn-danger { background: var(--danger); color: #fff; font-size: 12px; min-height: 32px; padding: 6px 12px; border-radius: 999px; }
+
     .hidden { display: none !important; }
-    .preview-ttd { max-height: 75px; border: 1px dashed #94a3b8; padding: 6px; background: #fff; border-radius: 6px; margin-top: 8px; }
-    .status-box { margin-top: 12px; padding: 12px; border-radius: 6px; font-size: 13px; display: none; }
-    .status-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
-    .status-success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
-    .status-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
-    .checkbox-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; font-weight: 600; }
-    .checkbox-wrap input { width: auto; margin: 0; }
-    .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+
+    /* NAVIGASI SEGMENTED MODERN */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+    .nav-btn {
+      background: transparent;
+      color: #475569;
+      min-height: 40px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      width: 100%;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.5); }
+    .nav-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    /* DAFTAR AKUN RESPONSIF (PENGGANTI TABEL) */
+    .account-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+    .account-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .account-left { display: flex; flex-direction: column; gap: 4px; }
+    .account-user { font-size: 15px; font-weight: 700; color: var(--text); }
+
+    .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; width: fit-content; }
     .badge-green { background: #dcfce7; color: #166534; }
     .badge-amber { background: #fef3c7; color: #92400e; }
     .badge-purple { background: #f3e8ff; color: #6b21a8; }
-    .hint { font-size: 12px; color: #64748b; margin-top: -6px; margin-bottom: 12px; display: block; }
-    .role-pill { background: #334155; color: #f8fafc; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+
+    .preview-ttd { max-height: 80px; max-width: 100%; border: 1px dashed #94a3b8; padding: 6px; background: #fff; border-radius: 8px; margin-top: 8px; }
+    .status-box { margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: 13px; display: none; word-break: break-word; }
+    .status-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .status-success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .status-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    .checkbox-wrap { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .checkbox-wrap input { width: 18px; height: 18px; margin: 1px 0 0 0; flex-shrink: 0; }
+    .checkbox-wrap label { margin: 0; cursor: pointer; font-weight: 600; }
+
+    .hint { font-size: 12px; color: var(--muted); margin-top: -4px; margin-bottom: 12px; display: block; }
     .share-card { background: #f0fdf4; border: 1px solid #86efac; }
+
     .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 600px) { .summary-grid { grid-template-columns: 1fr; } }
-    .summary-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; font-size: 13px; }
-    .summary-item small { color: #64748b; display: block; font-size: 11px; }
-    .summary-item b { color: #0f172a; font-size: 14px; }
-    .nav-tabs { display: flex; gap: 8px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 18px; flex-wrap: wrap; }
-    .nav-btn { background: #e2e8f0; color: #334155; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; flex: 1; min-width: 160px; text-align: center; }
-    .nav-btn:hover { background: #cbd5e1; }
-    .nav-btn.active { background: #2563eb; color: #ffffff; }
-    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 6px; overflow: hidden; border: 1px solid #e2e8f0; margin-bottom: 14px; font-size: 13px; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #f1f5f9; }
-    th { background: #f1f5f9; color: #334155; font-weight: 600; }
-    tr:last-child td { border-bottom: none; }
+    .summary-item { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
+    .summary-item small { color: var(--muted); display: block; font-size: 11px; margin-bottom: 2px; }
+    .summary-item b { color: var(--text); font-size: 14px; }
+
     .pdf-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .pdf-frame { width: 100%; height: 480px; border: 1px solid #cbd5e1; border-radius: 6px; background: #e2e8f0; }
+    .pdf-toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pdf-frame { width: 100%; height: 460px; border: 1px solid #cbd5e1; border-radius: 8px; background: #e2e8f0; }
+
+    /* OPTIMASI KHUSUS LAYAR HP */
+    @media (max-width: 640px) {
+      body { padding: 8px; }
+      .container { border-radius: 12px; }
+      .header { padding: 14px 16px; }
+      .header h1 { font-size: 16px; }
+      .content { padding: 14px; }
+      .card { padding: 14px; margin-bottom: 12px; }
+      .row-2, .row-3, .summary-grid { grid-template-columns: 1fr; gap: 8px; }
+      input[type="text"], input[type="password"], input[type="number"], select { font-size: 16px; }
+      .pdf-frame { height: 340px; }
+      .pdf-toolbar-group { width: 100%; }
+      .pdf-toolbar-group button { flex: 1; }
+    }
   </style>
 </head>
 <body>
@@ -104,9 +288,9 @@
 <div class="container">
   <div class="header">
     <div>
-      <h1>Sistem Otorisasi &amp; Auto-TTD Slip Gaji</h1>
+      <h1>Otorisasi &amp; Auto-TTD Slip Gaji</h1>
     </div>
-    <div style="display:flex; align-items:center; gap:10px;">
+    <div class="header-actions">
       <span id="roleBadge" class="role-pill hidden"></span>
       <button id="btnLogout" class="btn-danger hidden" onclick="logout()">Keluar</button>
     </div>
@@ -114,19 +298,19 @@
 
   <!-- 1. HALAMAN LOGIN -->
   <div id="loginSection" class="content">
-    <div class="card" style="max-width: 430px; margin: 16px auto;">
+    <div class="card" style="max-width: 420px; margin: 8px auto;">
       <h3>Login Sistem</h3>
       <label for="loginUsername">Username</label>
-      <input type="text" id="loginUsername" placeholder="Masukkan username..." />
+      <input type="text" id="loginUsername" placeholder="Masukkan username..." autocomplete="username" />
       <label for="loginPassword">Password</label>
-      <input type="password" id="loginPassword" placeholder="Masukkan password..." onkeypress="if(event.key==='Enter') doLogin()" />
+      <input type="password" id="loginPassword" placeholder="Masukkan password..." autocomplete="current-password" onkeypress="if(event.key==='Enter') doLogin()" />
       <button class="btn-primary" onclick="doLogin()">Masuk</button>
 
-      <div id="defaultCredsHint" style="font-size: 12px; color: #64748b; margin-top: 14px; background: #fff; padding: 10px; border-radius: 6px; border: 1px dashed #cbd5e1;">
-        <b>Akun Bawaan (Segera ubah lewat login IT Superadmin):</b><br>
+      <div id="defaultCredsHint" style="font-size: 12px; color: #64748b; margin-top: 14px; background: #fff; padding: 10px 12px; border-radius: 8px; border: 1px dashed #cbd5e1;">
+        <b>Akun Bawaan (Ubah lewat login IT):</b><br>
         • IT Superadmin: <code>superadmin</code> / <code>it123</code><br>
         • Admin (Atur Posisi): <code>admin</code> / <code>admin123</code><br>
-        • Pimpinan (Khusus TTD): <code>pimpinan</code> / <code>pimpinan123</code>
+        • Pimpinan (TTD): <code>pimpinan</code> / <code>pimpinan123</code>
       </div>
       <div id="loginError" class="status-box status-error">Username atau Password salah!</div>
     </div>
@@ -143,18 +327,9 @@
     <div id="itTabAccounts">
       <div class="card">
         <h3>Daftar Akun Sistem Saat Ini</h3>
-        <table>
-          <thead>
-            <tr>
-              <th>Peran (Role)</th>
-              <th>Username Aktif</th>
-              <th>Status Password</th>
-            </tr>
-          </thead>
-          <tbody id="itAccountTableBody"></tbody>
-        </table>
+        <div id="itAccountList" class="account-list"></div>
         <span class="hint" style="margin-bottom:0;">
-          *Demi keamanan (karena file HTML ini dikirim ke Pimpinan/Admin), password tersimpan dalam bentuk terenkripsi (<i>Hash</i>). Anda dapat mengganti username atau menyetel password baru di bawah ini.
+          *Password tersimpan terenkripsi (<i>Hash</i>). Anda dapat mengganti username atau menyetel password baru di bawah ini.
         </span>
       </div>
 
@@ -192,7 +367,7 @@
         </div>
         <div class="checkbox-wrap" style="margin-bottom:0;">
           <input type="checkbox" id="chkShowItPasses" onchange="toggleItPasswordVisibility()" />
-          <label for="chkShowItPasses" style="margin:0;">Tampilkan ketikan password baru</label>
+          <label for="chkShowItPasses">Tampilkan ketikan password baru</label>
         </div>
       </div>
     </div>
@@ -200,16 +375,14 @@
     <!-- TAB 2: TTD & POSISI -->
     <div id="itTabPosition" class="hidden">
       <div class="card">
-        <h3>Gambar TTD Pimpinan (Otomatis Dioptimalkan Agar Ringan)</h3>
-        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px;">
-          <input type="file" id="itTtdInput" accept="image/png, image/jpeg" onchange="onItTtdSelected()" style="flex: 1; margin: 0;" />
-          <button class="btn-secondary" onclick="useDemoSignature()">Pakai TTD Contoh</button>
-        </div>
+        <h3>Gambar TTD Pimpinan (Otomatis Dioptimalkan)</h3>
+        <input type="file" id="itTtdInput" accept="image/png, image/jpeg" onchange="onItTtdSelected()" />
+        <button class="btn-secondary" onclick="useDemoSignature()" style="width:100%;">Pakai TTD Contoh</button>
         <div id="itTtdPreviewWrap" class="hidden">
           <img id="itTtdPreview" class="preview-ttd" alt="Preview TTD" />
           <div id="itTtdSizeInfo" style="font-size:12px; color:#475569; margin-top:4px;"></div>
         </div>
-        <div id="itTtdEmpty" style="font-size: 12px; color: #dc2626; margin-top: 6px;">Belum ada gambar TTD tersimpan.</div>
+        <div id="itTtdEmpty" style="font-size: 12px; color: #dc2626; margin-top: 8px;">Belum ada gambar TTD tersimpan.</div>
       </div>
 
       <div class="card">
@@ -261,11 +434,11 @@
 
         <div class="checkbox-wrap">
           <input type="checkbox" id="cfgWhiteBg" />
-          <label for="cfgWhiteBg" style="margin:0;">Beri kotak putih penutup di belakang TTD</label>
+          <label for="cfgWhiteBg">Beri kotak putih penutup di belakang TTD</label>
         </div>
         <div class="checkbox-wrap">
           <input type="checkbox" id="cfgStampDate" />
-          <label for="cfgStampDate" style="margin:0;">Tambahkan stempel tanggal &amp; jam persetujuan di bawah TTD</label>
+          <label for="cfgStampDate">Tambahkan stempel tanggal &amp; jam persetujuan di bawah TTD</label>
         </div>
 
         <hr style="border:0; border-top:1px solid #e2e8f0; margin:14px 0;">
@@ -281,11 +454,11 @@
     <div class="card" style="background: #eff6ff; border-color: #bfdbfe;">
       <h3>Simpan &amp; Export Konfigurasi</h3>
       <div class="row-2">
-        <button class="btn-dark" onclick="itSaveLocal()">Simpan di Browser Ini (Tes Lokal)</button>
+        <button class="btn-dark" onclick="itSaveLocal()">Simpan di Perangkat Ini</button>
         <button class="btn-success" onclick="itExportHtml()">Download index.html Siap Pakai</button>
       </div>
       <span class="hint" style="margin-top:8px; margin-bottom:0;">
-        Perubahan di seluruh tab (Akun &amp; Posisi TTD) akan ikut tersimpan saat menekan salah satu tombol di atas.
+        Perubahan di seluruh tab (Akun &amp; Posisi TTD) akan ikut tersimpan saat menekan tombol di atas.
       </span>
     </div>
 
@@ -343,11 +516,11 @@
 
       <div class="checkbox-wrap">
         <input type="checkbox" id="admWhiteBg" />
-        <label for="admWhiteBg" style="margin:0;">Beri kotak putih penutup di belakang TTD</label>
+        <label for="admWhiteBg">Beri kotak putih penutup di belakang TTD</label>
       </div>
       <div class="checkbox-wrap">
         <input type="checkbox" id="admStampDate" />
-        <label for="admStampDate" style="margin:0;">Tambahkan stempel tanggal &amp; jam persetujuan di bawah TTD</label>
+        <label for="admStampDate">Tambahkan stempel tanggal &amp; jam persetujuan di bawah TTD</label>
       </div>
     </div>
 
@@ -367,8 +540,8 @@
     <div class="card" style="background: #eff6ff; border-color: #bfdbfe;">
       <h3>3. Kunci Settingan &amp; Siapkan File untuk Pimpinan</h3>
       <div class="row-2">
-        <button class="btn-dark" onclick="admSaveLocal()">Simpan di Browser Ini (Tes Lokal)</button>
-        <button class="btn-success" onclick="admExportForPimpinan()">Download index.html Siap Pakai (Kirim ke Pimpinan)</button>
+        <button class="btn-dark" onclick="admSaveLocal()">Simpan di Perangkat Ini</button>
+        <button class="btn-success" onclick="admExportForPimpinan()">Download index.html Siap Pakai</button>
       </div>
     </div>
 
@@ -378,7 +551,7 @@
   <!-- 4. DASHBOARD KHUSUS PIMPINAN -->
   <div id="pimpinanSection" class="content hidden">
     <div class="card">
-      <h3>Informasi Pengaturan Bulan Ini (Disiapkan oleh Admin &amp; IT)</h3>
+      <h3>Informasi Pengaturan Bulan Ini</h3>
       <div class="summary-grid" style="margin-bottom: 10px;">
         <div class="summary-item">
           <small>Periode Slip Gaji</small>
@@ -397,26 +570,25 @@
     </div>
 
     <div class="card">
-      <h3>1. Upload &amp; Periksa Isi File PDF Slip Gaji (Sebelum Approval)</h3>
+      <h3>1. Upload &amp; Periksa File PDF Slip Gaji</h3>
       <input type="file" id="pimPdfInput" accept="application/pdf" onchange="onPimPdfSelected()" />
       <div id="pimPdfInfo" style="font-size: 13px; color: #475569;">Belum ada file PDF dipilih.</div>
 
-      <!-- AREA PREVIEW PDF -->
       <div id="pimPreviewWrap" class="hidden" style="margin-top: 14px; border-top: 1px solid #e2e8f0; padding-top: 12px;">
         <div class="pdf-toolbar">
-          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="pdf-toolbar-group">
             <span id="pimPreviewModeBadge" class="badge badge-amber">Pratinjau Sebelum TTD</span>
             <button id="btnSwitchOrig" class="btn-secondary hidden" onclick="showPreviewSource('original')">Lihat PDF Asli</button>
-            <button id="btnSwitchSigned" class="btn-secondary hidden" onclick="showPreviewSource('signed')">Lihat Hasil Sesudah TTD</button>
+            <button id="btnSwitchSigned" class="btn-secondary hidden" onclick="showPreviewSource('signed')">Lihat Sesudah TTD</button>
           </div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn-secondary" onclick="openPreviewNewTab()">Buka Layar Penuh</button>
-            <button id="btnTogglePreview" class="btn-secondary" onclick="togglePimPreviewFrame()">Sembunyikan Pratinjau</button>
+          <div class="pdf-toolbar-group">
+            <button class="btn-secondary" onclick="openPreviewNewTab()">Layar Penuh</button>
+            <button id="btnTogglePreview" class="btn-secondary" onclick="togglePimPreviewFrame()">Sembunyikan</button>
           </div>
         </div>
         <iframe id="pimPdfFrame" class="pdf-frame" title="Pratinjau PDF Slip Gaji"></iframe>
-        <span class="hint" style="margin-top:6px; margin-bottom:0;">
-          *Anda dapat memeriksa seluruh halaman terlebih dahulu sebelum menyetujui. (Jika di HP kotak tidak tampil, klik <b>Buka Layar Penuh</b>).
+        <span class="hint" style="margin-top:8px; margin-bottom:0;">
+          *Anda dapat memeriksa dokumen sebelum menyetujui. Di HP (iPhone/Android), ketuk tombol <b>Layar Penuh</b> jika kotak pratinjau tidak tampil penuh.
         </span>
       </div>
     </div>
@@ -427,11 +599,10 @@
 
     <div id="pimStatusBox" class="status-box"></div>
 
-    <!-- PANEL BAGIKAN SEDERHANA -->
     <div id="pimShareCard" class="card share-card hidden" style="margin-top: 16px;">
       <h3>2. Bagikan Hasil PDF</h3>
       <p style="font-size: 13px; color: #166534; margin-top: 0;">
-        File <b id="signedFilenameLabel"></b> telah ditandatangani dan otomatis tersimpan di folder Download Anda.
+        File <b id="signedFilenameLabel"></b> telah ditandatangani dan siap dibagikan.
       </p>
       <div class="row-2" style="gap: 10px;">
         <button class="btn-primary" onclick="shareSignedPdf()">Bagikan File PDF</button>
@@ -593,7 +764,7 @@
     document.getElementById("cfgAdminPass").value = "";
     document.getElementById("cfgPimpinanUser").value = appConfig.pimpinanUsername;
     document.getElementById("cfgPimpinanPass").value = "";
-    renderItAccountTable();
+    renderItAccountList();
 
     document.getElementById("cfgPeriodLabel").value = appConfig.periodLabel || "";
     document.getElementById("cfgSlipMode").value = String(appConfig.slipMode);
@@ -610,19 +781,23 @@
     switchItTab("accounts");
   }
 
-  function renderItAccountTable() {
-    const tbody = document.getElementById("itAccountTableBody");
+  function renderItAccountList() {
+    const listEl = document.getElementById("itAccountList");
     const rows = [
       { role: "IT Superadmin", badge: "badge-purple", user: appConfig.itUsername, custom: appConfig.itPassCustom },
       { role: "Admin (Atur Posisi)", badge: "", user: appConfig.adminUsername, custom: appConfig.adminPassCustom },
       { role: "Pimpinan (Khusus TTD)", badge: "badge-green", user: appConfig.pimpinanUsername, custom: appConfig.pimpinanPassCustom }
     ];
-    tbody.innerHTML = rows.map(r => `
-      <tr>
-        <td><span class="badge ${r.badge}">${r.role}</span></td>
-        <td><b>${escapeHtml(r.user)}</b></td>
-        <td>${r.custom ? '<span class="badge badge-green">Sudah Diubah (Aman)</span>' : '<span class="badge badge-amber">Password Bawaan</span>'}</td>
-      </tr>
+    listEl.innerHTML = rows.map(r => `
+      <div class="account-item">
+        <div class="account-left">
+          <span class="badge ${r.badge}">${r.role}</span>
+          <span class="account-user">${escapeHtml(r.user)}</span>
+        </div>
+        <div>
+          ${r.custom ? '<span class="badge badge-green">Password Diubah</span>' : '<span class="badge badge-amber">Password Bawaan</span>'}
+        </div>
+      </div>
     `).join("");
   }
 
@@ -783,7 +958,7 @@
 
     appConfig.isDefault = false;
     appConfig.updatedAt = Date.now();
-    renderItAccountTable();
+    renderItAccountList();
     return true;
   }
 
@@ -793,7 +968,7 @@
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
       document.getElementById("defaultCredsHint").classList.add("hidden");
-      showStatus("itStatusBox", "Seluruh pengaturan IT (Akun & Posisi TTD) tersimpan di browser ini!", "success");
+      showStatus("itStatusBox", "Seluruh pengaturan IT (Akun & Posisi TTD) tersimpan di perangkat ini!", "success");
     } catch (e) {
       showStatus("itStatusBox", "Memori browser penuh (" + e.message + "). Silakan langsung klik 'Download index.html Siap Pakai' saja!", "error");
     }
@@ -910,7 +1085,7 @@
     cleanupOldStorage();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
-      showStatus("admStatusBox", `Settingan periode "${appConfig.periodLabel}" tersimpan di browser ini!`, "success");
+      showStatus("admStatusBox", `Settingan periode "${appConfig.periodLabel}" tersimpan di perangkat ini!`, "success");
     } catch (e) {
       showStatus("admStatusBox", "Gagal menyimpan ke browser (" + e.message + "). Silakan langsung klik 'Download index.html Siap Pakai'.", "error");
     }
@@ -1050,7 +1225,7 @@
       document.getElementById("btnSwitchSigned").classList.add("hidden");
       document.getElementById("pimPreviewWrap").classList.remove("hidden");
       document.getElementById("pimPdfFrame").classList.remove("hidden");
-      document.getElementById("btnTogglePreview").innerText = "Sembunyikan Pratinjau";
+      document.getElementById("btnTogglePreview").innerText = "Sembunyikan";
 
       showPreviewSource("original");
       hideAllStatus();
@@ -1082,10 +1257,10 @@
     const btn = document.getElementById("btnTogglePreview");
     if (frame.classList.contains("hidden")) {
       frame.classList.remove("hidden");
-      btn.innerText = "Sembunyikan Pratinjau";
+      btn.innerText = "Sembunyikan";
     } else {
       frame.classList.add("hidden");
-      btn.innerText = "Tampilkan Pratinjau";
+      btn.innerText = "Tampilkan";
     }
   }
 
@@ -1154,7 +1329,7 @@
       } catch (e) {}
       showStatus(
         "shareInfoBox",
-        `Browser pada perangkat ini tidak mendukung Share lampiran langsung (biasa terjadi pada mode file:// di laptop). File "${lastSignedFilename}" sudah ada di folder Download Anda dan keterangan persetujuan sudah disalin—silakan langsung kirim file tersebut ke aplikasi tujuan Anda.`,
+        `Browser pada perangkat ini tidak mendukung Share lampiran langsung. File "${lastSignedFilename}" sudah ada di folder Download Anda dan keterangan persetujuan sudah disalin—silakan langsung kirim file tersebut ke aplikasi tujuan Anda.`,
         "info"
       );
     }
