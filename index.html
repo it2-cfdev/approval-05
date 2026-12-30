@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Sistem Otorisasi & Auto-TTD Slip Gaji</title>
-  <!-- Untuk 100% offline, download pdf-lib.min.js ke folder yang sama lalu ubah src="./pdf-lib.min.js" -->
+  <title>Sistem Otorisasi &amp; Auto-TTD Slip Gaji</title>
   <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <style>
     :root {
@@ -21,9 +20,7 @@
       --danger: #ef4444;
       --dark: #0f172a;
     }
-
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
     body {
       margin: 0;
       background: var(--bg);
@@ -32,7 +29,6 @@
       padding: 20px 16px;
       line-height: 1.45;
     }
-
     .container {
       max-width: 880px;
       margin: 0 auto;
@@ -41,7 +37,6 @@
       box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
       overflow: hidden;
     }
-
     .header {
       background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
       color: #ffffff;
@@ -52,10 +47,8 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-
-    .header h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .header h1 { margin: 0; font-size: 17px; font-weight: 700; }
     .header small { color: #94a3b8; font-size: 12px; display: block; margin-top: 3px; }
-
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .role-pill {
       background: rgba(255, 255, 255, 0.14);
@@ -66,9 +59,7 @@
       font-size: 12px;
       font-weight: 600;
     }
-
     .content { padding: 22px; }
-
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -76,7 +67,6 @@
       padding: 16px;
       margin-bottom: 16px;
     }
-
     .card h3 {
       margin: 0 0 14px 0;
       font-size: 15px;
@@ -85,19 +75,8 @@
       border-bottom: 1px solid var(--border);
       padding-bottom: 10px;
     }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: #334155;
-    }
-
-    input[type="text"],
-    input[type="password"],
-    input[type="number"],
-    select {
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    input[type="text"], input[type="password"], input[type="number"], select {
       width: 100%;
       min-height: 44px;
       padding: 10px 12px;
@@ -108,15 +87,12 @@
       background: #fff;
       color: var(--text);
       font-family: inherit;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
-
     input:focus, select:focus {
       outline: none;
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
-
     input[type="file"] {
       width: 100%;
       padding: 10px;
@@ -127,10 +103,8 @@
       margin-bottom: 10px;
       cursor: pointer;
     }
-
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-
     button {
       min-height: 44px;
       padding: 10px 16px;
@@ -146,28 +120,17 @@
       text-align: center;
     }
     button:active { transform: scale(0.98); }
-
     .btn-primary { background: var(--primary); color: #fff; width: 100%; font-size: 15px; }
     .btn-primary:hover { background: var(--primary-hover); }
     .btn-primary:disabled, .btn-success:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
-
     .btn-success { background: var(--success); color: #fff; width: 100%; font-size: 15px; }
     .btn-success:hover { background: var(--success-hover); }
-
     .btn-dark { background: var(--dark); color: #fff; width: 100%; }
-    .btn-dark:hover { background: #334155; }
-
     .btn-secondary { background: #e2e8f0; color: #1e293b; font-size: 13px; min-height: 38px; padding: 8px 12px; }
-    .btn-secondary:hover { background: #cbd5e1; }
-
     .btn-outline { background: #fff; border: 1px solid var(--primary); color: var(--primary); width: 100%; }
-    .btn-outline:hover { background: #eff6ff; }
-
     .btn-danger { background: var(--danger); color: #fff; font-size: 12px; min-height: 32px; padding: 6px 12px; border-radius: 999px; }
-
     .hidden { display: none !important; }
 
-    /* NAVIGASI SEGMENTED MODERN */
     .nav-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -187,14 +150,8 @@
       font-weight: 600;
       width: 100%;
     }
-    .nav-btn:hover { background: rgba(255,255,255,0.5); }
-    .nav-btn.active {
-      background: #ffffff;
-      color: var(--primary);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-    }
+    .nav-btn.active { background: #ffffff; color: var(--primary); box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08); }
 
-    /* DAFTAR AKUN RESPONSIF (PENGGANTI TABEL) */
     .account-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
     .account-item {
       background: #ffffff;
@@ -223,10 +180,11 @@
 
     .checkbox-wrap { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .checkbox-wrap input { width: 18px; height: 18px; margin: 1px 0 0 0; flex-shrink: 0; }
-    .checkbox-wrap label { margin: 0; cursor: pointer; font-weight: 600; }
+    .checkbox-wrap label { margin: 0; cursor: pointer; }
 
     .hint { font-size: 12px; color: var(--muted); margin-top: -4px; margin-bottom: 12px; display: block; }
     .share-card { background: #f0fdf4; border: 1px solid #86efac; }
+    .gh-card { background: #eff6ff; border: 1px solid #bfdbfe; }
 
     .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .summary-item { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 13px; }
@@ -237,7 +195,6 @@
     .pdf-toolbar-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .pdf-frame { width: 100%; height: 460px; border: 1px solid #cbd5e1; border-radius: 8px; background: #e2e8f0; }
 
-    /* OPTIMASI KHUSUS LAYAR HP */
     @media (max-width: 640px) {
       body { padding: 8px; }
       .container { border-radius: 12px; }
@@ -255,40 +212,11 @@
 </head>
 <body>
 
-<!-- DATA KONFIGURASI TERTANAM -->
-<script id="embedded-config" type="application/json">
-{
-  "updatedAt": 0,
-  "isDefault": true,
-  "itUsername": "superadmin",
-  "itPassHash": "DEFAULT:it123",
-  "itPassCustom": false,
-  "adminUsername": "admin",
-  "adminPassHash": "DEFAULT:admin123",
-  "adminPassCustom": false,
-  "pimpinanUsername": "pimpinan",
-  "pimpinanPassHash": "DEFAULT:pimpinan123",
-  "pimpinanPassCustom": false,
-  "ttdBase64": "",
-  "ttdType": "png",
-  "ttdAspectRatio": 0.4,
-  "periodLabel": "September 2026",
-  "slipMode": 3,
-  "lastPageCount": 3,
-  "posX": 345,
-  "ttdWidth": 95,
-  "posYAtas": 625,
-  "posYTengah": 370,
-  "posYBawah": 115,
-  "useWhiteBg": false,
-  "stampDate": true
-}
-</script>
-
 <div class="container">
   <div class="header">
     <div>
       <h1>Otorisasi &amp; Auto-TTD Slip Gaji</h1>
+      <small id="headerSub">Memuat konfigurasi...</small>
     </div>
     <div class="header-actions">
       <span id="roleBadge" class="role-pill hidden"></span>
@@ -328,9 +256,6 @@
       <div class="card">
         <h3>Daftar Akun Sistem Saat Ini</h3>
         <div id="itAccountList" class="account-list"></div>
-        <span class="hint" style="margin-bottom:0;">
-          *Password tersimpan terenkripsi (<i>Hash</i>). Anda dapat mengganti username atau menyetel password baru di bawah ini.
-        </span>
       </div>
 
       <div class="card">
@@ -375,14 +300,20 @@
     <!-- TAB 2: TTD & POSISI -->
     <div id="itTabPosition" class="hidden">
       <div class="card">
-        <h3>Gambar TTD Pimpinan (Otomatis Dioptimalkan)</h3>
+        <h3>Gambar TTD Pimpinan (Terenkripsi dengan Password Pimpinan)</h3>
         <input type="file" id="itTtdInput" accept="image/png, image/jpeg" onchange="onItTtdSelected()" />
         <button class="btn-secondary" onclick="useDemoSignature()" style="width:100%;">Pakai TTD Contoh</button>
         <div id="itTtdPreviewWrap" class="hidden">
           <img id="itTtdPreview" class="preview-ttd" alt="Preview TTD" />
           <div id="itTtdSizeInfo" style="font-size:12px; color:#475569; margin-top:4px;"></div>
         </div>
-        <div id="itTtdEmpty" style="font-size: 12px; color: #dc2626; margin-top: 8px;">Belum ada gambar TTD tersimpan.</div>
+        <div id="itTtdStatusMsg" style="font-size: 12px; color: #475569; margin-top: 8px;"></div>
+
+        <div id="itTtdEncryptPassWrap" class="hidden" style="margin-top: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0;">
+          <label for="itTtdEncryptPass">Konfirmasi Password Pimpinan Saat Ini (Untuk Mengunci/Enkripsi TTD):</label>
+          <input type="password" id="itTtdEncryptPass" placeholder="Masukkan password Pimpinan..." style="margin-bottom: 4px;" />
+          <span class="hint" style="margin-bottom:0;">Wajib diisi agar gambar TTD aman di GitHub dan hanya bisa dibuka saat Pimpinan login.</span>
+        </div>
       </div>
 
       <div class="card">
@@ -451,15 +382,24 @@
       </div>
     </div>
 
-    <div class="card" style="background: #eff6ff; border-color: #bfdbfe;">
-      <h3>Simpan &amp; Export Konfigurasi</h3>
+    <!-- KONEKSI & SIMPAN LANGSUNG KE GITHUB -->
+    <div class="card gh-card">
+      <h3>Simpan Langsung ke GitHub (Otomatis Sinkron ke Semua HP &amp; Laptop)</h3>
       <div class="row-2">
-        <button class="btn-dark" onclick="itSaveLocal()">Simpan di Perangkat Ini</button>
-        <button class="btn-success" onclick="itExportHtml()">Download index.html Siap Pakai</button>
+        <div>
+          <label>Username Pemilik Repo GitHub</label>
+          <input type="text" id="itGhOwner" placeholder="Misal: it2-cfdev" />
+        </div>
+        <div>
+          <label>Nama Repository GitHub</label>
+          <input type="text" id="itGhRepo" placeholder="Misal: it2-cfdev.github.io" />
+        </div>
       </div>
-      <span class="hint" style="margin-top:8px; margin-bottom:0;">
-        Perubahan di seluruh tab (Akun &amp; Posisi TTD) akan ikut tersimpan saat menekan tombol di atas.
-      </span>
+      <label>GitHub Personal Access Token (Hanya disimpan di perangkat Anda)</label>
+      <input type="password" id="itGhToken" placeholder="Tempel github_pat_... di sini" />
+      <span class="hint">Token ini hanya disimpan di browser Anda sendiri dan tidak pernah di-upload ke GitHub.</span>
+
+      <button id="btnItSaveGh" class="btn-success" onclick="itSaveToGithub()">Simpan Perubahan Langsung ke GitHub</button>
     </div>
 
     <div id="itStatusBox" class="status-box"></div>
@@ -526,9 +466,6 @@
 
     <div class="card">
       <h3>2. Kalibrasi &amp; Tes Posisi dengan PDF Bulan Ini (Simulasi Aman)</h3>
-      <span class="hint" style="margin-top:0;">
-        Upload file PDF slip gaji untuk memastikan posisi kotak TTD di semua halaman sudah tepat. <i>(Tes memakai Kotak Simulasi, bukan TTD asli Pimpinan).</i>
-      </span>
       <input type="file" id="admTestPdfInput" accept="application/pdf" onchange="onAdmPdfSelected()" />
       <div id="admPdfInfo" style="font-size: 13px; color: #475569; margin-bottom: 10px;">Belum ada PDF uji coba dipilih.</div>
       <div class="row-2">
@@ -537,12 +474,21 @@
       </div>
     </div>
 
-    <div class="card" style="background: #eff6ff; border-color: #bfdbfe;">
-      <h3>3. Kunci Settingan &amp; Siapkan File untuk Pimpinan</h3>
+    <div class="card gh-card">
+      <h3>3. Simpan Settingan Bulan Ini Langsung ke GitHub</h3>
       <div class="row-2">
-        <button class="btn-dark" onclick="admSaveLocal()">Simpan di Perangkat Ini</button>
-        <button class="btn-success" onclick="admExportForPimpinan()">Download index.html Siap Pakai</button>
+        <div>
+          <label>Username Pemilik Repo GitHub</label>
+          <input type="text" id="admGhOwner" placeholder="Misal: it2-cfdev" />
+        </div>
+        <div>
+          <label>Nama Repository GitHub</label>
+          <input type="text" id="admGhRepo" placeholder="Misal: it2-cfdev.github.io" />
+        </div>
       </div>
+      <label>GitHub Token</label>
+      <input type="password" id="admGhToken" placeholder="Tempel github_pat_... di sini" />
+      <button id="btnAdmSaveGh" class="btn-success" onclick="admSaveToGithub()">Simpan Settingan Bulan Ini ke GitHub</button>
     </div>
 
     <div id="admStatusBox" class="status-box"></div>
@@ -588,7 +534,7 @@
         </div>
         <iframe id="pimPdfFrame" class="pdf-frame" title="Pratinjau PDF Slip Gaji"></iframe>
         <span class="hint" style="margin-top:8px; margin-bottom:0;">
-          *Anda dapat memeriksa dokumen sebelum menyetujui. Di HP (iPhone/Android), ketuk tombol <b>Layar Penuh</b> jika kotak pratinjau tidak tampil penuh.
+          *Di HP (iPhone/Android), ketuk tombol <b>Layar Penuh</b> jika kotak pratinjau tidak tampil penuh.
         </span>
       </div>
     </div>
@@ -614,25 +560,43 @@
 </div>
 
 <script>
-  const STORAGE_KEY = "slipgaji_app_config_v8";
-  let CLEAN_HTML_SNAPSHOT = "";
+  const GH_LOCAL_KEY = "slipgaji_gh_credentials_v1";
+  const DEFAULT_CONFIG = {
+    updatedAt: 0,
+    isDefault: true,
+    itUsername: "superadmin",
+    itPassHash: "DEFAULT:it123",
+    itPassCustom: false,
+    adminUsername: "admin",
+    adminPassHash: "DEFAULT:admin123",
+    adminPassCustom: false,
+    pimpinanUsername: "pimpinan",
+    pimpinanPassHash: "DEFAULT:pimpinan123",
+    pimpinanPassCustom: false,
+    ttdEncrypted: "",
+    ttdType: "png",
+    ttdAspectRatio: 0.4,
+    periodLabel: "September 2026",
+    slipMode: 3,
+    lastPageCount: 3,
+    posX: 345,
+    ttdWidth: 95,
+    posYAtas: 625,
+    posYTengah: 370,
+    posYBawah: 115,
+    useWhiteBg: false,
+    stampDate: true
+  };
+
   let appConfig = null;
+  let sessionTtdBase64 = ""; // TTD polos hanya disimpan di RAM selama sesi aktif
 
-  let itTestPdfBytes = null;
-  let itTestPdfName = "Test";
-  let admPdfBytes = null;
-  let admPdfName = "UjiCoba";
-  let pimPdfBytes = null;
-  let pimPdfName = "SlipGaji";
+  let itTestPdfBytes = null, itTestPdfName = "Test";
+  let admPdfBytes = null, admPdfName = "UjiCoba";
+  let pimPdfBytes = null, pimPdfName = "SlipGaji";
 
-  let pimOriginalUrl = null;
-  let pimSignedUrl = null;
-  let currentPreviewUrl = null;
-
-  let lastSignedBytes = null;
-  let lastSignedFilename = "";
-  let lastApprovedDateStr = "";
-  let lastApprovedTimeStr = "";
+  let pimOriginalUrl = null, pimSignedUrl = null, currentPreviewUrl = null;
+  let lastSignedBytes = null, lastSignedFilename = "", lastApprovedDateStr = "", lastApprovedTimeStr = "";
 
   function simpleHash(str) {
     const salt = "CiptaFutura#Slip2026!";
@@ -650,56 +614,132 @@
   }
 
   function resolveHash(val) {
-    if (typeof val === "string" && val.startsWith("DEFAULT:")) {
-      return simpleHash(val.slice(8));
+    return (typeof val === "string" && val.startsWith("DEFAULT:")) ? simpleHash(val.slice(8)) : val;
+  }
+
+  // Enkripsi/Dekripsi TTD agar aman ditaruh di repo GitHub publik
+  function rc4Transform(keyStr, dataBytes) {
+    const key = new TextEncoder().encode("CF_TTD_LOCK_2026_" + keyStr);
+    const S = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) S[i] = i;
+    let j = 0;
+    for (let i = 0; i < 256; i++) {
+      j = (j + S[i] + key[i % key.length]) & 255;
+      const t = S[i]; S[i] = S[j]; S[j] = t;
     }
-    return val;
+    let a = 0, b = 0;
+    for (let k = 0; k < 256; k++) {
+      a = (a + 1) & 255; b = (b + S[a]) & 255;
+      const t = S[a]; S[a] = S[b]; S[b] = t;
+    }
+    const out = new Uint8Array(dataBytes.length);
+    for (let k = 0; k < dataBytes.length; k++) {
+      a = (a + 1) & 255; b = (b + S[a]) & 255;
+      const t = S[a]; S[a] = S[b]; S[b] = t;
+      out[k] = dataBytes[k] ^ S[(S[a] + S[b]) & 255];
+    }
+    return out;
+  }
+
+  function encryptTtd(plainBase64, pimpinanPass) {
+    const nonce = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+    const payload = new TextEncoder().encode("TTD_OK:" + plainBase64);
+    const cipherBytes = rc4Transform(nonce + ":" + pimpinanPass, payload);
+    let bin = "";
+    for (let i = 0; i < cipherBytes.length; i++) bin += String.fromCharCode(cipherBytes[i]);
+    return nonce + ":" + btoa(bin);
+  }
+
+  function decryptTtd(encryptedStr, pimpinanPass) {
+    if (!encryptedStr || !encryptedStr.includes(":")) return null;
+    try {
+      const idx = encryptedStr.indexOf(":");
+      const nonce = encryptedStr.slice(0, idx);
+      const bin = atob(encryptedStr.slice(idx + 1));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const plainBytes = rc4Transform(nonce + ":" + pimpinanPass, bytes);
+      const text = new TextDecoder().decode(plainBytes);
+      return text.startsWith("TTD_OK:") ? text.slice(7) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function utf8ToBase64(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
   }
 
   function escapeHtml(str) {
     return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
   }
 
-  function cleanupOldStorage() {
-    [
-      "slipgaji_app_config_v1","slipgaji_app_config_v2","slipgaji_app_config_v3",
-      "slipgaji_app_config_v4","slipgaji_app_config_v5","slipgaji_app_config_v6","slipgaji_app_config_v7"
-    ].forEach(k => {
-      try { localStorage.removeItem(k); } catch (e) {}
-    });
+  function detectGithubRepoFromUrl() {
+    const host = window.location.hostname || "";
+    if (host.endsWith(".github.io")) {
+      const owner = host.replace(".github.io", "");
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      const repo = (parts.length > 0 && !parts[0].includes(".")) ? parts[0] : host;
+      return { owner, repo };
+    }
+    return { owner: "it2-cfdev", repo: "it2-cfdev.github.io" };
   }
 
-  window.addEventListener('DOMContentLoaded', () => {
-    CLEAN_HTML_SNAPSHOT = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-    cleanupOldStorage();
-    loadConfig();
-    if (!appConfig.isDefault) {
-      document.getElementById("defaultCredsHint").classList.add("hidden");
-    }
+  function loadGhCreds() {
+    const detected = detectGithubRepoFromUrl();
+    try {
+      const raw = localStorage.getItem(GH_LOCAL_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          owner: parsed.owner || detected.owner,
+          repo: parsed.repo || detected.repo,
+          token: parsed.token || ""
+        };
+      }
+    } catch (e) {}
+    return { owner: detected.owner, repo: detected.repo, token: "" };
+  }
+
+  function saveGhCreds(owner, repo, token) {
+    try { localStorage.setItem(GH_LOCAL_KEY, JSON.stringify({ owner, repo, token })); } catch (e) {}
+  }
+
+  window.addEventListener('DOMContentLoaded', async () => {
+    await loadConfigFromServer();
     if (typeof PDFLib === 'undefined') {
-      alert("Library pdf-lib belum termuat! Pastikan koneksi internet aktif saat uji coba, atau simpan file pdf-lib.min.js di folder yang sama.");
+      alert("Library pdf-lib belum termuat! Pastikan koneksi internet aktif.");
     }
   });
 
-  function loadConfig() {
-    const embeddedRaw = document.getElementById("embedded-config").textContent;
-    const embedded = JSON.parse(embeddedRaw);
-
-    let local = null;
+  async function loadConfigFromServer() {
+    const subEl = document.getElementById("headerSub");
+    let loaded = null;
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) local = JSON.parse(saved);
+      const res = await fetch(`./config.json?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        loaded = await res.json();
+        subEl.innerText = "Tersinkron dengan Konfigurasi GitHub";
+      }
     } catch (e) {}
 
-    if (local && local.updatedAt && local.updatedAt >= embedded.updatedAt) {
-      appConfig = { ...embedded, ...local };
+    if (!loaded) {
+      appConfig = { ...DEFAULT_CONFIG };
+      subEl.innerText = "Mode Awal (Belum ada config.json di GitHub)";
     } else {
-      appConfig = embedded;
+      appConfig = { ...DEFAULT_CONFIG, ...loaded };
     }
 
     appConfig.itPassHash = resolveHash(appConfig.itPassHash);
     appConfig.adminPassHash = resolveHash(appConfig.adminPassHash);
     appConfig.pimpinanPassHash = resolveHash(appConfig.pimpinanPassHash);
+
+    if (!appConfig.isDefault) {
+      document.getElementById("defaultCredsHint").classList.add("hidden");
+    }
   }
 
   function doLogin() {
@@ -710,12 +750,15 @@
 
     if (u === appConfig.itUsername && pHash === appConfig.itPassHash) {
       err.style.display = "none";
+      sessionTtdBase64 = "";
       openItDashboard();
     } else if (u === appConfig.adminUsername && pHash === appConfig.adminPassHash) {
       err.style.display = "none";
+      sessionTtdBase64 = "";
       openAdminDashboard();
     } else if (u === appConfig.pimpinanUsername && pHash === appConfig.pimpinanPassHash) {
       err.style.display = "none";
+      sessionTtdBase64 = appConfig.ttdEncrypted ? (decryptTtd(appConfig.ttdEncrypted, p) || "") : "";
       openPimpinanDashboard();
     } else {
       err.style.display = "block";
@@ -723,6 +766,7 @@
   }
 
   function logout() {
+    sessionTtdBase64 = "";
     document.getElementById("loginUsername").value = "";
     document.getElementById("loginPassword").value = "";
     document.getElementById("loginSection").classList.remove("hidden");
@@ -738,16 +782,13 @@
   function switchItTab(tab) {
     document.getElementById("itTabAccounts").classList.toggle("hidden", tab !== "accounts");
     document.getElementById("itTabPosition").classList.toggle("hidden", tab !== "position");
-
     document.getElementById("navBtnAccounts").classList.toggle("active", tab === "accounts");
     document.getElementById("navBtnPosition").classList.toggle("active", tab === "position");
   }
 
   function toggleItPasswordVisibility() {
     const show = document.getElementById("chkShowItPasses").checked;
-    document.querySelectorAll(".it-pass-field").forEach(el => {
-      el.type = show ? "text" : "password";
-    });
+    document.querySelectorAll(".it-pass-field").forEach(el => { el.type = show ? "text" : "password"; });
   }
 
   function openItDashboard() {
@@ -764,6 +805,7 @@
     document.getElementById("cfgAdminPass").value = "";
     document.getElementById("cfgPimpinanUser").value = appConfig.pimpinanUsername;
     document.getElementById("cfgPimpinanPass").value = "";
+    document.getElementById("itTtdEncryptPass").value = "";
     renderItAccountList();
 
     document.getElementById("cfgPeriodLabel").value = appConfig.periodLabel || "";
@@ -776,8 +818,13 @@
     document.getElementById("cfgWhiteBg").checked = !!appConfig.useWhiteBg;
     document.getElementById("cfgStampDate").checked = !!appConfig.stampDate;
 
+    const gh = loadGhCreds();
+    document.getElementById("itGhOwner").value = gh.owner;
+    document.getElementById("itGhRepo").value = gh.repo;
+    document.getElementById("itGhToken").value = gh.token;
+
     updateItSlipModeUI(appConfig.lastPageCount);
-    renderItTtdPreview();
+    renderItTtdStatus();
     switchItTab("accounts");
   }
 
@@ -811,38 +858,42 @@
 
     if (mode === 1) {
       lblAtas.innerText = "Posisi Y Slip";
-      wrapTengah.classList.add("hidden");
-      wrapBawah.classList.add("hidden");
-      lastWrap.classList.add("hidden");
+      wrapTengah.classList.add("hidden"); wrapBawah.classList.add("hidden"); lastWrap.classList.add("hidden");
       lastSel.innerHTML = `<option value="1">1 Slip</option>`;
     } else if (mode === 2) {
       lblAtas.innerText = "Posisi Y Slip Atas";
-      wrapTengah.classList.add("hidden");
-      wrapBawah.classList.remove("hidden");
-      lastWrap.classList.remove("hidden");
+      wrapTengah.classList.add("hidden"); wrapBawah.classList.remove("hidden"); lastWrap.classList.remove("hidden");
       lastSel.innerHTML = `<option value="2">2 Slip (Penuh)</option><option value="1">1 Slip (Hanya Atas)</option>`;
       lastSel.value = (presetLastCount === 1 || presetLastCount === 2) ? String(presetLastCount) : "2";
     } else {
       lblAtas.innerText = "Posisi Y Slip Atas";
-      wrapTengah.classList.remove("hidden");
-      wrapBawah.classList.remove("hidden");
-      lastWrap.classList.remove("hidden");
+      wrapTengah.classList.remove("hidden"); wrapBawah.classList.remove("hidden"); lastWrap.classList.remove("hidden");
       lastSel.innerHTML = `<option value="3">3 Slip (Penuh)</option><option value="2">2 Slip (Atas & Tengah)</option><option value="1">1 Slip (Hanya Atas)</option>`;
       lastSel.value = (presetLastCount >= 1 && presetLastCount <= 3) ? String(presetLastCount) : "3";
     }
   }
 
-  function renderItTtdPreview() {
-    if (appConfig.ttdBase64) {
+  function renderItTtdStatus() {
+    const msgEl = document.getElementById("itTtdStatusMsg");
+    const wrapEl = document.getElementById("itTtdPreviewWrap");
+    const encPassWrap = document.getElementById("itTtdEncryptPassWrap");
+
+    if (sessionTtdBase64) {
       const mime = appConfig.ttdType === "jpg" ? "image/jpeg" : "image/png";
-      document.getElementById("itTtdPreview").src = `data:${mime};base64,${appConfig.ttdBase64}`;
-      document.getElementById("itTtdPreviewWrap").classList.remove("hidden");
-      document.getElementById("itTtdEmpty").classList.add("hidden");
-      const kb = Math.round((appConfig.ttdBase64.length * 0.75) / 1024);
-      document.getElementById("itTtdSizeInfo").innerText = `Ukuran tersimpan: ~${kb} KB (${appConfig.ttdType.toUpperCase()})`;
+      document.getElementById("itTtdPreview").src = `data:${mime};base64,${sessionTtdBase64}`;
+      wrapEl.classList.remove("hidden");
+      const kb = Math.round((sessionTtdBase64.length * 0.75) / 1024);
+      document.getElementById("itTtdSizeInfo").innerText = `TTD baru siap dienkripsi (~${kb} KB, ${appConfig.ttdType.toUpperCase()})`;
+      msgEl.innerHTML = "";
+      encPassWrap.classList.remove("hidden");
+    } else if (appConfig.ttdEncrypted) {
+      wrapEl.classList.add("hidden");
+      encPassWrap.classList.add("hidden");
+      msgEl.innerHTML = `<span class="badge badge-green">TTD Sudah Terenkripsi di GitHub</span> &nbsp;Upload ulang hanya jika ingin mengganti gambar TTD atau mengganti password Pimpinan.`;
     } else {
-      document.getElementById("itTtdPreviewWrap").classList.add("hidden");
-      document.getElementById("itTtdEmpty").classList.remove("hidden");
+      wrapEl.classList.add("hidden");
+      encPassWrap.classList.add("hidden");
+      msgEl.innerHTML = `<span style="color:#dc2626;">Belum ada gambar TTD tersimpan. Silakan upload atau klik Pakai TTD Contoh.</span>`;
     }
   }
 
@@ -854,42 +905,28 @@
       const img = new Image();
       img.onload = () => {
         const MAX_W = 600;
-        let targetW = img.naturalWidth;
-        let targetH = img.naturalHeight;
-        if (targetW > MAX_W) {
-          targetH = Math.round(targetH * (MAX_W / targetW));
-          targetW = MAX_W;
-        }
-
+        let targetW = img.naturalWidth, targetH = img.naturalHeight;
+        if (targetW > MAX_W) { targetH = Math.round(targetH * (MAX_W / targetW)); targetW = MAX_W; }
         const canvas = document.createElement("canvas");
-        canvas.width = targetW;
-        canvas.height = targetH;
+        canvas.width = targetW; canvas.height = targetH;
         const ctx = canvas.getContext("2d");
         ctx.clearRect(0, 0, targetW, targetH);
         ctx.drawImage(img, 0, 0, targetW, targetH);
 
         const isPng = file.type.includes("png");
         let dataUrl = isPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.88);
-        let outType = isPng ? "png" : "jpg";
-
         if (dataUrl.length > 950000) {
-          const smallW = 420;
-          const smallH = Math.round(targetH * (smallW / targetW));
-          canvas.width = smallW;
-          canvas.height = smallH;
+          const smallW = 420, smallH = Math.round(targetH * (smallW / targetW));
+          canvas.width = smallW; canvas.height = smallH;
           ctx.clearRect(0, 0, smallW, smallH);
           ctx.drawImage(img, 0, 0, smallW, smallH);
           dataUrl = isPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.85);
-          targetW = smallW;
-          targetH = smallH;
         }
 
         appConfig.ttdAspectRatio = targetW > 0 ? (targetH / targetW) : 0.4;
-        appConfig.ttdBase64 = dataUrl.split(",")[1];
-        appConfig.ttdType = outType;
-        renderItTtdPreview();
-        const kb = Math.round((appConfig.ttdBase64.length * 0.75) / 1024);
-        showStatus("itStatusBox", `Gambar TTD berhasil dimuat & dioptimalkan (${targetW}x${targetH} px, ~${kb} KB). Siap disimpan!`, "info");
+        sessionTtdBase64 = dataUrl.split(",")[1];
+        appConfig.ttdType = isPng ? "png" : "jpg";
+        renderItTtdStatus();
       };
       img.src = reader.result;
     };
@@ -898,41 +935,50 @@
 
   function useDemoSignature() {
     const canvas = document.createElement("canvas");
-    canvas.width = 300;
-    canvas.height = 120;
+    canvas.width = 300; canvas.height = 120;
     const ctx = canvas.getContext("2d");
-    ctx.strokeStyle = "#0f172a";
-    ctx.lineWidth = 4;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
+    ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.beginPath();
-    ctx.moveTo(30, 80);
-    ctx.bezierCurveTo(60, 10, 90, 110, 120, 45);
-    ctx.bezierCurveTo(140, 20, 150, 95, 190, 50);
-    ctx.bezierCurveTo(210, 35, 225, 75, 265, 60);
-    ctx.moveTo(45, 95);
-    ctx.lineTo(250, 88);
-    ctx.stroke();
+    ctx.moveTo(30, 80); ctx.bezierCurveTo(60, 10, 90, 110, 120, 45);
+    ctx.bezierCurveTo(140, 20, 150, 95, 190, 50); ctx.bezierCurveTo(210, 35, 225, 75, 265, 60);
+    ctx.moveTo(45, 95); ctx.lineTo(250, 88); ctx.stroke();
 
     appConfig.ttdAspectRatio = 120 / 300;
-    appConfig.ttdBase64 = canvas.toDataURL("image/png").split(",")[1];
+    sessionTtdBase64 = canvas.toDataURL("image/png").split(",")[1];
     appConfig.ttdType = "png";
-    renderItTtdPreview();
+    renderItTtdStatus();
   }
 
-  function collectItConfig() {
+  async function itSaveToGithub() {
     const itU = document.getElementById("cfgItUser").value.trim();
     const admU = document.getElementById("cfgAdminUser").value.trim();
     const pimU = document.getElementById("cfgPimpinanUser").value.trim();
+    if (!itU || !admU || !pimU) return showStatus("itStatusBox", "Username IT, Admin, dan Pimpinan tidak boleh kosong.", "error");
+    if (new Set([itU, admU, pimU]).size !== 3) return showStatus("itStatusBox", "Username IT, Admin, dan Pimpinan harus berbeda semua!", "error");
 
-    if (!itU || !admU || !pimU) {
-      showStatus("itStatusBox", "Username IT, Admin, dan Pimpinan tidak boleh kosong.", "error");
-      return false;
+    const newPimPass = document.getElementById("cfgPimpinanPass").value;
+    if (newPimPass && !sessionTtdBase64 && appConfig.ttdEncrypted) {
+      return showStatus("itStatusBox", "Karena Anda mengubah Password Pimpinan, silakan upload ulang Gambar TTD di Tab 2 agar TTD terenkripsi ulang dengan password baru.", "error");
     }
-    if (new Set([itU, admU, pimU]).size !== 3) {
-      showStatus("itStatusBox", "Username IT, Admin, dan Pimpinan harus berbeda semua!", "error");
-      return false;
+
+    if (sessionTtdBase64) {
+      const encPass = newPimPass || document.getElementById("itTtdEncryptPass").value;
+      if (!encPass) {
+        switchItTab("position");
+        return showStatus("itStatusBox", "Masukkan Password Pimpinan (pada kolom Konfirmasi Password di Tab 2, atau isi Password Baru Pimpinan di Tab 1) untuk mengenkripsi gambar TTD.", "error");
+      }
+      if (simpleHash(encPass) !== (newPimPass ? simpleHash(newPimPass) : appConfig.pimpinanPassHash)) {
+        return showStatus("itStatusBox", "Password konfirmasi untuk enkripsi TTD tidak cocok dengan password Pimpinan saat ini.", "error");
+      }
+      appConfig.ttdEncrypted = encryptTtd(sessionTtdBase64, encPass);
+    } else if (!appConfig.ttdEncrypted) {
+      return showStatus("itStatusBox", "Upload gambar TTD atau klik 'Pakai TTD Contoh' di Tab 2 terlebih dahulu.", "error");
     }
+
+    const owner = document.getElementById("itGhOwner").value.trim();
+    const repo = document.getElementById("itGhRepo").value.trim();
+    const token = document.getElementById("itGhToken").value.trim();
+    if (!owner || !repo || !token) return showStatus("itStatusBox", "Owner, Nama Repo, dan GitHub Token wajib diisi untuk menyimpan langsung ke GitHub.", "error");
 
     appConfig.itUsername = itU;
     appConfig.adminUsername = admU;
@@ -942,8 +988,7 @@
     if (itP) { appConfig.itPassHash = simpleHash(itP); appConfig.itPassCustom = true; }
     const admP = document.getElementById("cfgAdminPass").value;
     if (admP) { appConfig.adminPassHash = simpleHash(admP); appConfig.adminPassCustom = true; }
-    const pimP = document.getElementById("cfgPimpinanPass").value;
-    if (pimP) { appConfig.pimpinanPassHash = simpleHash(pimP); appConfig.pimpinanPassCustom = true; }
+    if (newPimPass) { appConfig.pimpinanPassHash = simpleHash(newPimPass); appConfig.pimpinanPassCustom = true; }
 
     appConfig.periodLabel = document.getElementById("cfgPeriodLabel").value.trim() || "Periode Berjalan";
     appConfig.slipMode = Number(document.getElementById("cfgSlipMode").value);
@@ -955,29 +1000,27 @@
     appConfig.posYBawah = Number(document.getElementById("cfgPosYBawah").value) || 0;
     appConfig.useWhiteBg = document.getElementById("cfgWhiteBg").checked;
     appConfig.stampDate = document.getElementById("cfgStampDate").checked;
-
     appConfig.isDefault = false;
     appConfig.updatedAt = Date.now();
-    renderItAccountList();
-    return true;
-  }
 
-  function itSaveLocal() {
-    if (!collectItConfig()) return;
-    cleanupOldStorage();
+    saveGhCreds(owner, repo, token);
+    const btn = document.getElementById("btnItSaveGh");
+    btn.disabled = true;
+    showStatus("itStatusBox", "Sedang menyimpan konfigurasi ke GitHub...", "info");
+
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
-      document.getElementById("defaultCredsHint").classList.add("hidden");
-      showStatus("itStatusBox", "Seluruh pengaturan IT (Akun & Posisi TTD) tersimpan di perangkat ini!", "success");
+      await pushConfigToGithub(owner, repo, token, appConfig);
+      renderItAccountList();
+      document.getElementById("cfgItPass").value = "";
+      document.getElementById("cfgAdminPass").value = "";
+      document.getElementById("cfgPimpinanPass").value = "";
+      document.getElementById("itTtdEncryptPass").value = "";
+      showStatus("itStatusBox", "Berhasil tersimpan ke GitHub (config.json)! Tunggu ~30–60 detik agar GitHub Pages aktif, lalu semua HP & Laptop otomatis memakai settingan terbaru.", "success");
     } catch (e) {
-      showStatus("itStatusBox", "Memori browser penuh (" + e.message + "). Silakan langsung klik 'Download index.html Siap Pakai' saja!", "error");
+      showStatus("itStatusBox", "Gagal simpan ke GitHub: " + e.message, "error");
+    } finally {
+      btn.disabled = false;
     }
-  }
-
-  function itExportHtml() {
-    if (!collectItConfig()) return;
-    if (!appConfig.ttdBase64) return showStatus("itStatusBox", "Harap upload Gambar TTD Pimpinan di Tab 2 terlebih dahulu.", "error");
-    exportHtmlFile("itStatusBox", "File index.html siap pakai berhasil di-download! Semua settingan Akun, TTD, & Posisi sudah tertanam di dalamnya.");
   }
 
   async function onItTestPdfSelected() {
@@ -985,7 +1028,7 @@
     if (!file) return;
     itTestPdfName = file.name.replace(/\.pdf$/i, "");
     itTestPdfBytes = await file.arrayBuffer();
-    showStatus("itStatusBox", `PDF uji coba "${file.name}" dimuat. Silakan klik tombol Grid atau Tes Tempel TTD.`, "info");
+    showStatus("itStatusBox", `PDF uji coba "${file.name}" dimuat.`, "info");
   }
 
   async function itGenerateGrid() {
@@ -995,13 +1038,25 @@
 
   async function itTestRealStamp() {
     if (!itTestPdfBytes) return showStatus("itStatusBox", "Pilih contoh PDF di Tab 2 terlebih dahulu.", "error");
-    if (!collectItConfig()) return;
-    if (!appConfig.ttdBase64) return showStatus("itStatusBox", "Upload atau pilih TTD Contoh di Tab 2 terlebih dahulu.", "error");
+    if (!sessionTtdBase64) return showStatus("itStatusBox", "Upload / pilih TTD Contoh di Tab 2 pada sesi ini untuk tes tempel langsung.", "error");
+
+    const tempCfg = {
+      ...appConfig,
+      slipMode: Number(document.getElementById("cfgSlipMode").value),
+      lastPageCount: Number(document.getElementById("cfgLastPageCount").value) || 1,
+      ttdWidth: Number(document.getElementById("cfgTtdWidth").value) || 95,
+      posX: Number(document.getElementById("cfgPosX").value) || 0,
+      posYAtas: Number(document.getElementById("cfgPosYAtas").value) || 0,
+      posYTengah: Number(document.getElementById("cfgPosYTengah").value) || 0,
+      posYBawah: Number(document.getElementById("cfgPosYBawah").value) || 0,
+      useWhiteBg: document.getElementById("cfgWhiteBg").checked,
+      stampDate: document.getElementById("cfgStampDate").checked
+    };
 
     try {
-      const result = await stampPdfWithConfig(itTestPdfBytes, appConfig, true);
+      const result = await stampPdfWithConfig(itTestPdfBytes, tempCfg, sessionTtdBase64, true);
       downloadPdfBlob(result.bytes, `${itTestPdfName}_TES_TTD_IT.pdf`);
-      showStatus("itStatusBox", "PDF uji coba (Hal. 1) berhasil ditempeli TTD sesuai koordinat!", "success");
+      showStatus("itStatusBox", "PDF uji coba (Hal. 1) berhasil ditempeli TTD!", "success");
     } catch (e) {
       showStatus("itStatusBox", "Gagal tes TTD: " + e.message, "error");
     }
@@ -1026,6 +1081,11 @@
     document.getElementById("admWhiteBg").checked = !!appConfig.useWhiteBg;
     document.getElementById("admStampDate").checked = !!appConfig.stampDate;
 
+    const gh = loadGhCreds();
+    document.getElementById("admGhOwner").value = gh.owner;
+    document.getElementById("admGhRepo").value = gh.repo;
+    document.getElementById("admGhToken").value = gh.token;
+
     updateAdminSlipModeUI(appConfig.lastPageCount);
   }
 
@@ -1039,22 +1099,16 @@
 
     if (mode === 1) {
       lblAtas.innerText = "Posisi Y Slip";
-      wrapTengah.classList.add("hidden");
-      wrapBawah.classList.add("hidden");
-      lastWrap.classList.add("hidden");
+      wrapTengah.classList.add("hidden"); wrapBawah.classList.add("hidden"); lastWrap.classList.add("hidden");
       lastSel.innerHTML = `<option value="1">1 Slip</option>`;
     } else if (mode === 2) {
       lblAtas.innerText = "Posisi Y Slip Atas";
-      wrapTengah.classList.add("hidden");
-      wrapBawah.classList.remove("hidden");
-      lastWrap.classList.remove("hidden");
+      wrapTengah.classList.add("hidden"); wrapBawah.classList.remove("hidden"); lastWrap.classList.remove("hidden");
       lastSel.innerHTML = `<option value="2">2 Slip (Penuh)</option><option value="1">1 Slip (Hanya Atas)</option>`;
       lastSel.value = (presetLastCount === 1 || presetLastCount === 2) ? String(presetLastCount) : "2";
     } else {
       lblAtas.innerText = "Posisi Y Slip Atas";
-      wrapTengah.classList.remove("hidden");
-      wrapBawah.classList.remove("hidden");
-      lastWrap.classList.remove("hidden");
+      wrapTengah.classList.remove("hidden"); wrapBawah.classList.remove("hidden"); lastWrap.classList.remove("hidden");
       lastSel.innerHTML = `<option value="3">3 Slip (Penuh)</option><option value="2">2 Slip (Atas & Tengah)</option><option value="1">1 Slip (Hanya Atas)</option>`;
       lastSel.value = (presetLastCount >= 1 && presetLastCount <= 3) ? String(presetLastCount) : "3";
     }
@@ -1063,7 +1117,7 @@
   function collectAdminConfig() {
     const period = document.getElementById("admPeriodLabel").value.trim();
     if (!period) {
-      showStatus("admStatusBox", "Nama Periode / Bulan wajib diisi (misal: September 2026).", "error");
+      showStatus("admStatusBox", "Nama Periode / Bulan wajib diisi.", "error");
       return false;
     }
     appConfig.periodLabel = period;
@@ -1080,20 +1134,26 @@
     return true;
   }
 
-  function admSaveLocal() {
+  async function admSaveToGithub() {
     if (!collectAdminConfig()) return;
-    cleanupOldStorage();
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
-      showStatus("admStatusBox", `Settingan periode "${appConfig.periodLabel}" tersimpan di perangkat ini!`, "success");
-    } catch (e) {
-      showStatus("admStatusBox", "Gagal menyimpan ke browser (" + e.message + "). Silakan langsung klik 'Download index.html Siap Pakai'.", "error");
-    }
-  }
+    const owner = document.getElementById("admGhOwner").value.trim();
+    const repo = document.getElementById("admGhRepo").value.trim();
+    const token = document.getElementById("admGhToken").value.trim();
+    if (!owner || !repo || !token) return showStatus("admStatusBox", "Owner, Nama Repo, dan GitHub Token wajib diisi.", "error");
 
-  function admExportForPimpinan() {
-    if (!collectAdminConfig()) return;
-    exportHtmlFile("admStatusBox", `File index.html untuk periode "${appConfig.periodLabel}" siap dikirim ke Pimpinan!`);
+    saveGhCreds(owner, repo, token);
+    const btn = document.getElementById("btnAdmSaveGh");
+    btn.disabled = true;
+    showStatus("admStatusBox", "Sedang menyimpan settingan bulan ini ke GitHub...", "info");
+
+    try {
+      await pushConfigToGithub(owner, repo, token, appConfig);
+      showStatus("admStatusBox", `Settingan periode "${appConfig.periodLabel}" berhasil tersimpan ke GitHub! Tunggu ~30–60 detik agar aktif di HP Pimpinan.`, "success");
+    } catch (e) {
+      showStatus("admStatusBox", "Gagal simpan ke GitHub: " + e.message, "error");
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   async function onAdmPdfSelected() {
@@ -1114,12 +1174,12 @@
   }
 
   async function admGenerateGrid() {
-    if (!admPdfBytes) return showStatus("admStatusBox", "Pilih file PDF di Bagian 2 terlebih dahulu.", "error");
+    if (!admPdfBytes) return showStatus("admStatusBox", "Pilih file PDF terlebih dahulu.", "error");
     await generateGridPdf(admPdfBytes, admPdfName, "admStatusBox");
   }
 
   async function admTestSimulationBox() {
-    if (!admPdfBytes) return showStatus("admStatusBox", "Pilih file PDF di Bagian 2 terlebih dahulu.", "error");
+    if (!admPdfBytes) return showStatus("admStatusBox", "Pilih file PDF terlebih dahulu.", "error");
     if (!collectAdminConfig()) return;
 
     try {
@@ -1143,30 +1203,14 @@
 
         for (const y of yList) {
           page.drawRectangle({
-            x: appConfig.posX,
-            y,
-            width: targetWidth,
-            height: targetHeight,
-            borderColor: PDFLib.rgb(0.85, 0.1, 0.1),
-            borderWidth: 1.2,
+            x: appConfig.posX, y, width: targetWidth, height: targetHeight,
+            borderColor: PDFLib.rgb(0.85, 0.1, 0.1), borderWidth: 1.2,
             color: appConfig.useWhiteBg ? PDFLib.rgb(1, 1, 1) : PDFLib.rgb(0.95, 0.97, 1),
             opacity: appConfig.useWhiteBg ? 1 : 0.75
           });
-          page.drawText("SIMULASI TTD", {
-            x: appConfig.posX + 8,
-            y: y + (targetHeight / 2) - 3,
-            size: 7,
-            font,
-            color: PDFLib.rgb(0.8, 0.1, 0.1)
-          });
+          page.drawText("SIMULASI TTD", { x: appConfig.posX + 8, y: y + (targetHeight / 2) - 3, size: 7, font, color: PDFLib.rgb(0.8, 0.1, 0.1) });
           if (appConfig.stampDate) {
-            page.drawText("Disetujui: DD/MM/YYYY HH:mm", {
-              x: appConfig.posX,
-              y: Math.max(4, y - 9),
-              size: 6.5,
-              font,
-              color: PDFLib.rgb(0.3, 0.3, 0.3)
-            });
+            page.drawText("Disetujui: DD/MM/YYYY HH:mm", { x: appConfig.posX, y: Math.max(4, y - 9), size: 6.5, font, color: PDFLib.rgb(0.3, 0.3, 0.3) });
           }
         }
         const [copied] = await outDoc.copyPages(pdfDoc, [idx]);
@@ -1195,11 +1239,14 @@
     document.getElementById("pimSummaryLast").innerText = appConfig.slipMode === 1 ? "1 Slip" : `${appConfig.lastPageCount} Slip`;
 
     const statusEl = document.getElementById("pimpinanTtdStatus");
-    if (appConfig.ttdBase64) {
-      statusEl.innerHTML = `<span class="badge badge-green">Siap Tanda Tangan</span> &nbsp; TTD resmi &amp; posisi slip sudah disiapkan oleh IT dan Admin.`;
+    if (sessionTtdBase64) {
+      statusEl.innerHTML = `<span class="badge badge-green">Siap Tanda Tangan</span> &nbsp; TTD resmi berhasil dibuka &amp; posisi slip siap digunakan.`;
       document.getElementById("btnPimSignAll").disabled = false;
+    } else if (appConfig.ttdEncrypted) {
+      statusEl.innerHTML = `<span class="badge badge-amber">Gagal Dekripsi TTD</span> &nbsp; Hubungi IT untuk menyimpan ulang gambar TTD dengan password Anda.`;
+      document.getElementById("btnPimSignAll").disabled = true;
     } else {
-      statusEl.innerHTML = `<span class="badge badge-amber">Belum Disetting IT</span> &nbsp; Gambar TTD belum ditanam oleh IT.`;
+      statusEl.innerHTML = `<span class="badge badge-amber">Belum Disetting IT</span> &nbsp; Gambar TTD belum disimpan ke GitHub oleh IT.`;
       document.getElementById("btnPimSignAll").disabled = true;
     }
   }
@@ -1240,15 +1287,11 @@
     const frame = document.getElementById("pimPdfFrame");
     const badge = document.getElementById("pimPreviewModeBadge");
     if (mode === "signed" && pimSignedUrl) {
-      currentPreviewUrl = pimSignedUrl;
-      frame.src = pimSignedUrl;
-      badge.className = "badge badge-green";
-      badge.innerText = "Pratinjau Sesudah TTD";
+      currentPreviewUrl = pimSignedUrl; frame.src = pimSignedUrl;
+      badge.className = "badge badge-green"; badge.innerText = "Pratinjau Sesudah TTD";
     } else if (pimOriginalUrl) {
-      currentPreviewUrl = pimOriginalUrl;
-      frame.src = pimOriginalUrl;
-      badge.className = "badge badge-amber";
-      badge.innerText = "Pratinjau Sebelum TTD";
+      currentPreviewUrl = pimOriginalUrl; frame.src = pimOriginalUrl;
+      badge.className = "badge badge-amber"; badge.innerText = "Pratinjau Sebelum TTD";
     }
   }
 
@@ -1256,11 +1299,9 @@
     const frame = document.getElementById("pimPdfFrame");
     const btn = document.getElementById("btnTogglePreview");
     if (frame.classList.contains("hidden")) {
-      frame.classList.remove("hidden");
-      btn.innerText = "Sembunyikan";
+      frame.classList.remove("hidden"); btn.innerText = "Sembunyikan";
     } else {
-      frame.classList.add("hidden");
-      btn.innerText = "Tampilkan";
+      frame.classList.add("hidden"); btn.innerText = "Tampilkan";
     }
   }
 
@@ -1270,14 +1311,14 @@
 
   async function pimpinanSignAll() {
     if (!pimPdfBytes) return showStatus("pimStatusBox", "Silakan pilih file PDF slip gaji terlebih dahulu.", "error");
-    if (!appConfig.ttdBase64) return showStatus("pimStatusBox", "Gambar TTD belum disiapkan oleh IT.", "error");
+    if (!sessionTtdBase64) return showStatus("pimStatusBox", "Gambar TTD belum siap.", "error");
 
     const btn = document.getElementById("btnPimSignAll");
     btn.disabled = true;
     showStatus("pimStatusBox", "Sedang memproses tanda tangan untuk seluruh halaman...", "info");
 
     try {
-      const result = await stampPdfWithConfig(pimPdfBytes, appConfig, false);
+      const result = await stampPdfWithConfig(pimPdfBytes, appConfig, sessionTtdBase64, false);
       lastSignedBytes = result.bytes;
       lastSignedFilename = `${pimPdfName}_TTD.pdf`;
       lastApprovedDateStr = result.dateStr;
@@ -1310,37 +1351,62 @@
 
     if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
       try {
-        await navigator.share({
-          title: lastSignedFilename,
-          text: shareText,
-          files: [file]
-        });
+        await navigator.share({ title: lastSignedFilename, text: shareText, files: [file] });
         showStatus("shareInfoBox", "Berhasil membuka menu Bagikan perangkat.", "success");
       } catch (e) {
-        if (e.name !== "AbortError") {
-          showStatus("shareInfoBox", "Gagal membuka menu Bagikan: " + e.message, "error");
-        }
+        if (e.name !== "AbortError") showStatus("shareInfoBox", "Gagal membuka menu Bagikan: " + e.message, "error");
       }
     } else {
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(shareText);
-        }
+        if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(shareText);
       } catch (e) {}
-      showStatus(
-        "shareInfoBox",
-        `Browser pada perangkat ini tidak mendukung Share lampiran langsung. File "${lastSignedFilename}" sudah ada di folder Download Anda dan keterangan persetujuan sudah disalin—silakan langsung kirim file tersebut ke aplikasi tujuan Anda.`,
-        "info"
-      );
+      showStatus("shareInfoBox", `Browser pada perangkat ini tidak mendukung Share lampiran langsung. File "${lastSignedFilename}" sudah ada di folder Download Anda.`, "info");
     }
   }
 
   function redownloadSignedPdf() {
-    if (!lastSignedBytes) return;
-    downloadPdfBlob(lastSignedBytes, lastSignedFilename);
+    if (lastSignedBytes) downloadPdfBlob(lastSignedBytes, lastSignedFilename);
   }
 
-  /* ==================== MESIN PDF & UTILITAS ==================== */
+  /* ==================== GITHUB API & MESIN PDF ==================== */
+  async function pushConfigToGithub(owner, repo, token, configObj) {
+    const apiBase = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/config.json`;
+    const headers = {
+      "Authorization": `Bearer ${token}`,
+      "Accept": "application/vnd.github+json",
+      "Content-Type": "application/json"
+    };
+
+    let existingSha = undefined;
+    const getRes = await fetch(apiBase, { headers });
+    if (getRes.ok) {
+      const existingData = await getRes.json();
+      existingSha = existingData.sha;
+    } else if (getRes.status !== 404) {
+      const errJson = await getRes.json().catch(() => ({}));
+      throw new Error(errJson.message || `HTTP ${getRes.status}`);
+    }
+
+    const jsonText = JSON.stringify(configObj, null, 2);
+    const bodyPayload = {
+      message: `Update config slip gaji (${configObj.periodLabel || 'update'})`,
+      content: utf8ToBase64(jsonText)
+    };
+    if (existingSha) bodyPayload.sha = existingSha;
+
+    const putRes = await fetch(apiBase, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify(bodyPayload)
+    });
+
+    if (!putRes.ok) {
+      const errJson = await putRes.json().catch(() => ({}));
+      throw new Error(errJson.message || `HTTP ${putRes.status}`);
+    }
+    return await putRes.json();
+  }
+
   async function generateGridPdf(pdfBytes, baseName, statusBoxId) {
     try {
       const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
@@ -1369,9 +1435,9 @@
     }
   }
 
-  async function stampPdfWithConfig(pdfBytes, cfg, onlyFirstPage) {
+  async function stampPdfWithConfig(pdfBytes, cfg, plainTtdB64, onlyFirstPage) {
     const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
-    const bin = atob(cfg.ttdBase64);
+    const bin = atob(plainTtdB64);
     const ttdArr = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) ttdArr[i] = bin.charCodeAt(i);
 
@@ -1405,10 +1471,8 @@
       for (const y of yList) {
         if (cfg.useWhiteBg) {
           page.drawRectangle({
-            x: cfg.posX - 4,
-            y: y - (cfg.stampDate ? 12 : 2),
-            width: targetWidth + 8,
-            height: targetHeight + (cfg.stampDate ? 16 : 6),
+            x: cfg.posX - 4, y: y - (cfg.stampDate ? 12 : 2),
+            width: targetWidth + 8, height: targetHeight + (cfg.stampDate ? 16 : 6),
             color: PDFLib.rgb(1, 1, 1),
           });
         }
@@ -1428,27 +1492,6 @@
     }
 
     return { bytes: await pdfDoc.save(), totalPages: pages.length, totalSlips, dateStr, timeStr };
-  }
-
-  function exportHtmlFile(statusBoxId, successMsg) {
-    cleanupOldStorage();
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig)); } catch (e) {}
-
-    const safeJson = JSON.stringify(appConfig, null, 2).replace(/</g, "\\u003c");
-    const newHtml = CLEAN_HTML_SNAPSHOT.replace(
-      /(<script id="embedded-config" type="application\/json">)[\s\S]*?(<\/script>)/,
-      (_, openTag, closeTag) => `${openTag}\n${safeJson}\n${closeTag}`
-    );
-
-    const blob = new Blob([newHtml], { type: "text/html;charset=utf-8" });
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(blob);
-    link.download = "index.html";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-
-    showStatus(statusBoxId, successMsg, "success");
   }
 
   function downloadPdfBlob(bytes, filename) {
