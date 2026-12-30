@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Otorisasi & Auto-TTD Slip Gaji (3 Role)</title>
+  <!-- Untuk 100% offline, download pdf-lib.min.js ke folder yang sama lalu ubah src="./pdf-lib.min.js" -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: #f1f5f9; color: #1e293b; padding: 16px; }
+    .container { max-width: 900px; margin: 12px auto; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); overflow: hidden; }
+    .header { background: #0f172a; color: #ffffff; padding: 18px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .header h1 { margin: 0; font-size: 17px; }
+    .header small { color: #94a3b8; font-size: 12px; display: block; margin-top: 2px; }
+    .content { padding: 22px; }
+    .card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+    .card h3 { margin: 0 0 12px 0; font-size: 15px; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #334155; }
+    input[type="text"], input[type="password"], input[type="number"], select {
+      width: 100%; padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; margin-bottom: 12px; background: #fff; font-family: inherit;
+    }
+    input[type="file"] { font-size: 13px; margin-bottom: 10px; width: 100%; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .row-2, .row-3 { grid-template-columns: 1fr; } }
+    button { padding: 10px 16px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .btn-primary { background: #2563eb; color: #fff; width: 100%; padding: 13px; font-size: 15px; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-primary:disabled, .btn-success:disabled { background: #94a3b8; cursor: not-allowed; }
+    .btn-success { background: #16a34a; color: #fff; width: 100%; padding: 13px; font-size: 15px; }
+    .btn-success:hover { background: #15803d; }
+    .btn-dark { background: #0f172a; color: #fff; width: 100%; padding: 12px; font-size: 14px; }
+    .btn-dark:hover { background: #334155; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; font-size: 13px; padding: 8px 12px; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-outline { background: #fff; border: 1px solid #2563eb; color: #2563eb; width: 100%; margin-bottom: 8px; }
+    .btn-outline:hover { background: #eff6ff; }
+    .btn-danger { background: #ef4444; color: #fff; font-size: 12px; padding: 6px 10px; }
+    .hidden { display: none !important; }
+    .preview-ttd { max-height: 75px; border: 1px dashed #94a3b8; padding: 6px; background: #fff; border-radius: 6px; margin-top: 8px; }
+    .status-box { margin-top: 12px; padding: 12px; border-radius: 6px; font-size: 13px; display: none; }
+    .status-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .status-success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .status-error { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .checkbox-wrap { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 13px; font-weight: 600; }
+    .checkbox-wrap input { width: auto; margin: 0; }
+    .badge { display: inline-block; background: #dbeafe; color: #1e40af; padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-purple { background: #f3e8ff; color: #6b21a8; }
+    .hint { font-size: 12px; color: #64748b; margin-top: -6px; margin-bottom: 12px; display: block; }
+    .role-pill { background: #334155; color: #f8fafc; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .share-card { background: #f0fdf4; border: 1px solid #86efac; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    @media (max-width: 600px) { .summary-grid { grid-template-columns: 1fr; } }
+    .summary-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px; font-size: 13px; }
+    .summary-item small { color: #64748b; display: block; font-size: 11px; }
+    .summary-item b { color: #0f172a; font-size: 14px; }
+    .nav-tabs { display: flex; gap: 8px; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .nav-btn { background: #e2e8f0; color: #334155; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 600; flex: 1; min-width: 160px; text-align: center; }
+    .nav-btn:hover { background: #cbd5e1; }
+    .nav-btn.active { background: #2563eb; color: #ffffff; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 6px; overflow: hidden; border: 1px solid #e2e8f0; margin-bottom: 14px; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #f1f5f9; }
+    th { background: #f1f5f9; color: #334155; font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .pdf-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .pdf-frame { width: 100%; height: 480px; border: 1px solid #cbd5e1; border-radius: 6px; background: #e2e8f0; }
+  </style>
+</head>
+<body>
+
+<!-- DATA KONFIGURASI TERTANAM -->
+<script id="embedded-config" type="application/json">
+{
+  "updatedAt": 0,
+  "isDefault": true,
+  "itUsername": "superadmin",
+  "itPassHash": "DEFAULT:it123",
+  "itPassCustom": false,
+  "adminUsername": "admin",
+  "adminPassHash": "DEFAULT:admin123",
+  "adminPassCustom": false,
+  "pimpinanUsername": "pimpinan",
+  "pimpinanPassHash": "DEFAULT:pimpinan123",
+  "pimpinanPassCustom": false,
+  "ttdBase64": "",
+  "ttdType": "png",
+  "ttdAspectRatio": 0.4,
+  "periodLabel": "September 2026",
+  "slipMode": 3,
+  "lastPageCount": 3,
+  "posX": 345,
+  "ttdWidth": 95,
+  "posYAtas": 625,
+  "posYTengah": 370,
+  "posYBawah": 115,
+  "useWhiteBg": false,
+  "stampDate": true
+}
+</script>
+
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>Sistem Otorisasi &amp; Auto-TTD Slip Gaji</h1>
+      <small>3 Role Terpisah: IT Superadmin • Admin Pengatur Posisi • Pimpinan TTD</small>
+    </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span id="roleBadge" class="role-pill hidden"></span>
+      <button id="btnLogout" class="btn-danger hidden" onclick="logout()">Keluar</button>
+    </div>
+  </div>
+
+  <!-- 1. HALAMAN LOGIN -->
+  <div id="loginSection" class="content">
+    <div class="card" style="max-width: 430px; margin: 16px auto;">
+      <h3>Login Sistem</h3>
+      <label for="loginUsername">Username</label>
+      <input type="text" id="loginUsername" placeholder="Masukkan username..." />
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" placeholder="Masukkan password..." onkeypress="if(event.key==='Enter') doLogin()" />
+      <button class="btn-primary" onclick="doLogin()">Masuk</button>
+
+      <div id="defaultCredsHint" style="font-size: 12px; color: #64748b; margin-top: 14px; background: #fff; padding: 10px; border-radius: 6px; border: 1px dashed #cbd5e1;">
+        <b>Akun Bawaan (Segera ubah lewat login IT Superadmin):</b><br>
+        • IT Superadmin: <code>superadmin</code> / <code>it123</code><br>
+        • Admin (Atur Posisi): <code>admin</code> / <code>admin123</code><br>
+        • Pimpinan (Khusus TTD): <code>pimpinan</code> / <code>pimpinan123</code>
+      </div>
+      <div id="loginError" class="status-box status-error">Username atau Password salah!</div>
+    </div>
+  </div>
+
+  <!-- 2. DASHBOARD IT SUPERADMIN -->
+  <div id="itSection" class="content hidden">
+    <div class="nav-tabs">
+      <button id="navBtnAccounts" class="nav-btn active" onclick="switchItTab('accounts')">1. Akun &amp; Password</button>
+      <button id="navBtnPosition" class="nav-btn" onclick="switchItTab('position')">2. TTD &amp; Posisi Slip</button>
+    </div>
+
+    <!-- TAB 1: AKUN -->
+    <div id="itTabAccounts">
+      <div class="card">
+        <h3>Daftar Akun Sistem Saat Ini</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Peran (Role)</th>
+              <th>Username Aktif</th>
+              <th>Status Password</th>
+            </tr>
+          </thead>
+          <tbody id="itAccountTableBody"></tbody>
+        </table>
+        <span class="hint" style="margin-bottom:0;">
+          *Demi keamanan (karena file HTML ini dikirim ke Pimpinan/Admin), password tersimpan dalam bentuk terenkripsi (<i>Hash</i>). Anda dapat mengganti username atau menyetel password baru di bawah ini.
+        </span>
+      </div>
+
+      <div class="card">
+        <h3>Ubah Username &amp; Password</h3>
+        <div class="row-2">
+          <div>
+            <label>Username IT Superadmin</label>
+            <input type="text" id="cfgItUser" />
+          </div>
+          <div>
+            <label>Password Baru IT Superadmin</label>
+            <input type="password" class="it-pass-field" id="cfgItPass" placeholder="Kosongkan jika tidak diubah" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label>Username Admin (Pengatur Posisi)</label>
+            <input type="text" id="cfgAdminUser" />
+          </div>
+          <div>
+            <label>Password Baru Admin</label>
+            <input type="password" class="it-pass-field" id="cfgAdminPass" placeholder="Kosongkan jika tidak diubah" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div>
+            <label>Username Pimpinan (Khusus TTD)</label>
+            <input type="text" id="cfgPimpinanUser" />
+          </div>
+          <div>
+            <label>Password Baru Pimpinan</label>
+            <input type="password" class="it-pass-field" id="cfgPimpinanPass" placeholder="Kosongkan jika tidak diubah" />
+          </div>
+        </div>
+        <div class="checkbox-wrap" style="margin-bottom:0;">
+          <input type="checkbox" id="chkShowItPasses" onchange="toggleItPasswordVisibility()" />
+          <label for="chkShowItPasses" style="margin:0;">Tampilkan ketikan password baru</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TTD & POSISI -->
+    <div id="itTabPosition" class="hidden">
+      <div class="card">
+        <h3>Gambar TTD Pimpinan (Otomatis Dioptimalkan Agar Ringan)</h3>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px;">
+          <input type="file" id="itTtdInput" accept="image/png, image/jpeg" onchange="onItTtdSelected()" style="flex: 1; margin: 0;" />
+          <button class="btn-secondary" onclick="useDemoSignature()">Pakai TTD Contoh</button>
+        </div>
+        <div id="itTtdPreviewWrap" class="hidden">
+          <img id="itTtdPreview" class="preview-ttd" alt="Preview TTD" />
+          <div id="itTtdSizeInfo" style="font-size:12px; color:#475569; margin-top:4px;"></div>
+        </div>
+        <div id="itTtdEmpty" style="font-size: 12px; color: #dc2626; margin-top: 6px;">Belum ada gambar TTD tersimpan.</div>
+      </div>
+
+      <div class="card">
+        <h3>Pengaturan Posisi TTD &amp; Layout Slip Gaji</h3>
+        <div class="row-3">
+          <div>
+            <label>Periode / Bulan</label>
+            <input type="text" id="cfgPeriodLabel" placeholder="Misal: September 2026" />
+          </div>
+          <div>
+            <label>Jumlah Slip per Halaman</label>
+            <select id="cfgSlipMode" onchange="updateItSlipModeUI()">
+              <option value="3">3 Slip/Halaman (Atas, Tengah, Bawah)</option>
+              <option value="2">2 Slip/Halaman (Atas, Bawah)</option>
+              <option value="1">1 Slip/Halaman</option>
+            </select>
+          </div>
+          <div id="itLastPageWrap">
+            <label>Isi Slip Halaman Terakhir</label>
+            <select id="cfgLastPageCount"></select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label>Posisi Kiri-Kanan (X)</label>
+            <input type="number" id="cfgPosX" />
+          </div>
+          <div>
+            <label>Lebar TTD (pt)</label>
+            <input type="number" id="cfgTtdWidth" />
+          </div>
+        </div>
+
+        <div class="row-3">
+          <div id="itWrapYAtas">
+            <label id="itLblYAtas">Posisi Y Slip Atas</label>
+            <input type="number" id="cfgPosYAtas" />
+          </div>
+          <div id="itWrapYTengah">
+            <label>Posisi Y Slip Tengah</label>
+            <input type="number" id="cfgPosYTengah" />
+          </div>
+          <div id="itWrapYBawah">
+            <label>Posisi Y Slip Bawah</label>
+            <input type="number" id="cfgPosYBawah" />
+          </div>
+        </div>
+
+        <div class="checkbox-wrap">
+          <input type="checkbox" id="cfgWhiteBg" />
+          <label for="cfgWhiteBg" style="margin:0;">Beri kotak putih penutup di belakang TTD</label>
+        </div>
+        <div class="checkbox-wrap">
+          <input type="checkbox" id="cfgStampDate" />
+          <label for="cfgStampDate" style="margin:0;">Tambahkan stempel tanggal &amp; jam persetujuan di bawah TTD</label>
+        </div>
+
+        <hr style="border:0; border-top:1px solid #e2e8f0; margin:14px 0;">
+        <label>Uji Coba Posisi dengan Contoh PDF (Superadmin):</label>
+        <input type="file" id="itTestPdfInput" accept="application/pdf" onchange="onItTestPdfSelected()" />
+        <div class="row-2">
+          <button class="btn-outline" onclick="itGenerateGrid()">Download Grid Koordinat Hal. 1</button>
+          <button class="btn-outline" onclick="itTestRealStamp()">Tes Tempel TTD ke Hal. 1</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="background: #eff6ff; border-color: #bfdbfe;">
+      <h3>Simpan &amp; Export Konfigurasi</h3>
+      <div class="row-2">
+        <button class="btn-dark" onclick="itSaveLocal()">Simpan di Browser Ini (Tes Lokal)</button>
+        <button class="btn-success" onclick="itExportHtml()">Download index.html Siap Pakai</button>
+      </div>
+      <span class="hint" style="margin-top:8px; margin-bottom:0;">
+        Perubahan di seluruh tab (Akun &amp; Posisi TTD) akan ikut tersimpan saat menekan salah satu tombol di atas.
+      </span>
+    </div>
+
+    <div id="itStatusBox" class="status-box"></div>
+  </div>
+
+  <!-- 3. DASHBOARD ADMIN -->
+  <div id="adminSection" class="content hidden">
+    <div class="card">
+      <h3>1. Setting Periode &amp; Layout Slip Gaji Bulan Ini</h3>
+      <div class="row-3">
+        <div>
+          <label>Periode / Bulan Slip Gaji</label>
+          <input type="text" id="admPeriodLabel" placeholder="Misal: September 2026" />
+        </div>
+        <div>
+          <label>Jumlah Slip per Halaman Penuh</label>
+          <select id="admSlipMode" onchange="updateAdminSlipModeUI()">
+            <option value="3">3 Slip/Halaman (Atas, Tengah, Bawah)</option>
+            <option value="2">2 Slip/Halaman (Atas, Bawah)</option>
+            <option value="1">1 Slip/Halaman</option>
+          </select>
+        </div>
+        <div id="admLastPageWrap">
+          <label>Isi Slip di Halaman Terakhir</label>
+          <select id="admLastPageCount"></select>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label>Posisi Kiri-Kanan (X)</label>
+          <input type="number" id="admPosX" />
+        </div>
+        <div>
+          <label>Lebar Area TTD (pt)</label>
+          <input type="number" id="admTtdWidth" />
+        </div>
+      </div>
+
+      <div class="row-3">
+        <div id="admWrapYAtas">
+          <label id="admLblYAtas">Posisi Y Slip Atas</label>
+          <input type="number" id="admPosYAtas" />
+        </div>
+        <div id="admWrapYTengah">
+          <label>Posisi Y Slip Tengah</label>
+          <input type="number" id="admPosYTengah" />
+        </div>
+        <div id="admWrapYBawah">
+          <label>Posisi Y Slip Bawah</label>
+          <input type="number" id="admPosYBawah" />
+        </div>
+      </div>
+
+      <div class="checkbox-wrap">
+        <input type="checkbox" id="admWhiteBg" />
+        <label for="admWhiteBg" style="margin:0;">Beri kotak putih penutup di belakang TTD</label>
+      </div>
+      <div class="checkbox-wrap">
+        <input type="checkbox" id="admStampDate" />
+        <label for="admStampDate" style="margin:0;">Tambahkan stempel tanggal &amp; jam persetujuan di bawah TTD</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. Kalibrasi &amp; Tes Posisi dengan PDF Bulan Ini (Simulasi Aman)</h3>
+      <span class="hint" style="margin-top:0;">
+        Upload file PDF slip gaji untuk memastikan posisi kotak TTD di semua halaman sudah tepat. <i>(Tes memakai Kotak Simulasi, bukan TTD asli Pimpinan).</i>
+      </span>
+      <input type="file" id="admTestPdfInput" accept="application/pdf" onchange="onAdmPdfSelected()" />
+      <div id="admPdfInfo" style="font-size: 13px; color: #475569; margin-bottom: 10px;">Belum ada PDF uji coba dipilih.</div>
+      <div class="row-2">
+        <button class="btn-outline" onclick="admGenerateGrid()">Download Grid Koordinat Hal. 1</button>
+        <button class="btn-outline" onclick="admTestSimulationBox()">Tes Simulasi Kotak TTD (Hal. 1 &amp; Terakhir)</button>
+      </div>
+    </div>
+
+    <div class="card" style="background: #eff6ff; border-color: #bfdbfe;">
+      <h3>3. Kunci Settingan &amp; Siapkan File untuk Pimpinan</h3>
+      <div class="row-2">
+        <button class="btn-dark" onclick="admSaveLocal()">Simpan di Browser Ini (Tes Lokal)</button>
+        <button class="btn-success" onclick="admExportForPimpinan()">Download index.html Siap Pakai (Kirim ke Pimpinan)</button>
+      </div>
+    </div>
+
+    <div id="admStatusBox" class="status-box"></div>
+  </div>
+
+  <!-- 4. DASHBOARD KHUSUS PIMPINAN -->
+  <div id="pimpinanSection" class="content hidden">
+    <div class="card">
+      <h3>Informasi Pengaturan Bulan Ini (Disiapkan oleh Admin &amp; IT)</h3>
+      <div class="summary-grid" style="margin-bottom: 10px;">
+        <div class="summary-item">
+          <small>Periode Slip Gaji</small>
+          <b id="pimSummaryPeriod">-</b>
+        </div>
+        <div class="summary-item">
+          <small>Layout Halaman</small>
+          <b id="pimSummaryMode">-</b>
+        </div>
+        <div class="summary-item">
+          <small>Isi Halaman Terakhir</small>
+          <b id="pimSummaryLast">-</b>
+        </div>
+      </div>
+      <div id="pimpinanTtdStatus" style="font-size: 13px;"></div>
+    </div>
+
+    <div class="card">
+      <h3>1. Upload &amp; Periksa Isi File PDF Slip Gaji (Sebelum Approval)</h3>
+      <input type="file" id="pimPdfInput" accept="application/pdf" onchange="onPimPdfSelected()" />
+      <div id="pimPdfInfo" style="font-size: 13px; color: #475569;">Belum ada file PDF dipilih.</div>
+
+      <!-- AREA PREVIEW PDF -->
+      <div id="pimPreviewWrap" class="hidden" style="margin-top: 14px; border-top: 1px solid #e2e8f0; padding-top: 12px;">
+        <div class="pdf-toolbar">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="pimPreviewModeBadge" class="badge badge-amber">Pratinjau Sebelum TTD</span>
+            <button id="btnSwitchOrig" class="btn-secondary hidden" onclick="showPreviewSource('original')">Lihat PDF Asli</button>
+            <button id="btnSwitchSigned" class="btn-secondary hidden" onclick="showPreviewSource('signed')">Lihat Hasil Sesudah TTD</button>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-secondary" onclick="openPreviewNewTab()">Buka Layar Penuh</button>
+            <button id="btnTogglePreview" class="btn-secondary" onclick="togglePimPreviewFrame()">Sembunyikan Pratinjau</button>
+          </div>
+        </div>
+        <iframe id="pimPdfFrame" class="pdf-frame" title="Pratinjau PDF Slip Gaji"></iframe>
+        <span class="hint" style="margin-top:6px; margin-bottom:0;">
+          *Anda dapat memeriksa seluruh halaman terlebih dahulu sebelum menyetujui. (Jika di HP kotak tidak tampil, klik <b>Buka Layar Penuh</b>).
+        </span>
+      </div>
+    </div>
+
+    <button id="btnPimSignAll" class="btn-success" onclick="pimpinanSignAll()">
+      Approve &amp; Tanda Tangani Semua Slip Gaji
+    </button>
+
+    <div id="pimStatusBox" class="status-box"></div>
+
+    <!-- PANEL BAGIKAN SEDERHANA -->
+    <div id="pimShareCard" class="card share-card hidden" style="margin-top: 16px;">
+      <h3>2. Bagikan Hasil PDF</h3>
+      <p style="font-size: 13px; color: #166534; margin-top: 0;">
+        File <b id="signedFilenameLabel"></b> telah ditandatangani dan otomatis tersimpan di folder Download Anda.
+      </p>
+      <div class="row-2" style="gap: 10px;">
+        <button class="btn-primary" onclick="shareSignedPdf()">Bagikan File PDF</button>
+        <button class="btn-dark" onclick="redownloadSignedPdf()">Download Ulang PDF</button>
+      </div>
+      <div id="shareInfoBox" class="status-box status-info" style="margin-top: 10px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = "slipgaji_app_config_v8";
+  let CLEAN_HTML_SNAPSHOT = "";
+  let appConfig = null;
+
+  let itTestPdfBytes = null;
+  let itTestPdfName = "Test";
+  let admPdfBytes = null;
+  let admPdfName = "UjiCoba";
+  let pimPdfBytes = null;
+  let pimPdfName = "SlipGaji";
+
+  let pimOriginalUrl = null;
+  let pimSignedUrl = null;
+  let currentPreviewUrl = null;
+
+  let lastSignedBytes = null;
+  let lastSignedFilename = "";
+  let lastApprovedDateStr = "";
+  let lastApprovedTimeStr = "";
+
+  function simpleHash(str) {
+    const salt = "CiptaFutura#Slip2026!";
+    const s = salt + str;
+    let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (let i = 0; i < s.length; i++) {
+      const ch = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ ch, 2654435761);
+      h2 = Math.imul(h2 ^ ch, 1597334677);
+    }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0') +
+           ((h1 ^ h2) >>> 0).toString(16).padStart(8, '0') + ((h1 + h2) >>> 0).toString(16).padStart(8, '0');
+  }
+
+  function resolveHash(val) {
+    if (typeof val === "string" && val.startsWith("DEFAULT:")) {
+      return simpleHash(val.slice(8));
+    }
+    return val;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+  }
+
+  function cleanupOldStorage() {
+    [
+      "slipgaji_app_config_v1","slipgaji_app_config_v2","slipgaji_app_config_v3",
+      "slipgaji_app_config_v4","slipgaji_app_config_v5","slipgaji_app_config_v6","slipgaji_app_config_v7"
+    ].forEach(k => {
+      try { localStorage.removeItem(k); } catch (e) {}
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    CLEAN_HTML_SNAPSHOT = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    cleanupOldStorage();
+    loadConfig();
+    if (!appConfig.isDefault) {
+      document.getElementById("defaultCredsHint").classList.add("hidden");
+    }
+    if (typeof PDFLib === 'undefined') {
+      alert("Library pdf-lib belum termuat! Pastikan koneksi internet aktif saat uji coba, atau simpan file pdf-lib.min.js di folder yang sama.");
+    }
+  });
+
+  function loadConfig() {
+    const embeddedRaw = document.getElementById("embedded-config").textContent;
+    const embedded = JSON.parse(embeddedRaw);
+
+    let local = null;
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) local = JSON.parse(saved);
+    } catch (e) {}
+
+    if (local && local.updatedAt && local.updatedAt >= embedded.updatedAt) {
+      appConfig = { ...embedded, ...local };
+    } else {
+      appConfig = embedded;
+    }
+
+    appConfig.itPassHash = resolveHash(appConfig.itPassHash);
+    appConfig.adminPassHash = resolveHash(appConfig.adminPassHash);
+    appConfig.pimpinanPassHash = resolveHash(appConfig.pimpinanPassHash);
+  }
+
+  function doLogin() {
+    const u = document.getElementById("loginUsername").value.trim();
+    const p = document.getElementById("loginPassword").value;
+    const err = document.getElementById("loginError");
+    const pHash = simpleHash(p);
+
+    if (u === appConfig.itUsername && pHash === appConfig.itPassHash) {
+      err.style.display = "none";
+      openItDashboard();
+    } else if (u === appConfig.adminUsername && pHash === appConfig.adminPassHash) {
+      err.style.display = "none";
+      openAdminDashboard();
+    } else if (u === appConfig.pimpinanUsername && pHash === appConfig.pimpinanPassHash) {
+      err.style.display = "none";
+      openPimpinanDashboard();
+    } else {
+      err.style.display = "block";
+    }
+  }
+
+  function logout() {
+    document.getElementById("loginUsername").value = "";
+    document.getElementById("loginPassword").value = "";
+    document.getElementById("loginSection").classList.remove("hidden");
+    document.getElementById("itSection").classList.add("hidden");
+    document.getElementById("adminSection").classList.add("hidden");
+    document.getElementById("pimpinanSection").classList.add("hidden");
+    document.getElementById("btnLogout").classList.add("hidden");
+    document.getElementById("roleBadge").classList.add("hidden");
+    hideAllStatus();
+  }
+
+  /* ==================== 1. DASHBOARD IT SUPERADMIN ==================== */
+  function switchItTab(tab) {
+    document.getElementById("itTabAccounts").classList.toggle("hidden", tab !== "accounts");
+    document.getElementById("itTabPosition").classList.toggle("hidden", tab !== "position");
+
+    document.getElementById("navBtnAccounts").classList.toggle("active", tab === "accounts");
+    document.getElementById("navBtnPosition").classList.toggle("active", tab === "position");
+  }
+
+  function toggleItPasswordVisibility() {
+    const show = document.getElementById("chkShowItPasses").checked;
+    document.querySelectorAll(".it-pass-field").forEach(el => {
+      el.type = show ? "text" : "password";
+    });
+  }
+
+  function openItDashboard() {
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("itSection").classList.remove("hidden");
+    document.getElementById("btnLogout").classList.remove("hidden");
+    const badge = document.getElementById("roleBadge");
+    badge.innerText = "IT Superadmin";
+    badge.classList.remove("hidden");
+
+    document.getElementById("cfgItUser").value = appConfig.itUsername;
+    document.getElementById("cfgItPass").value = "";
+    document.getElementById("cfgAdminUser").value = appConfig.adminUsername;
+    document.getElementById("cfgAdminPass").value = "";
+    document.getElementById("cfgPimpinanUser").value = appConfig.pimpinanUsername;
+    document.getElementById("cfgPimpinanPass").value = "";
+    renderItAccountTable();
+
+    document.getElementById("cfgPeriodLabel").value = appConfig.periodLabel || "";
+    document.getElementById("cfgSlipMode").value = String(appConfig.slipMode);
+    document.getElementById("cfgTtdWidth").value = appConfig.ttdWidth;
+    document.getElementById("cfgPosX").value = appConfig.posX;
+    document.getElementById("cfgPosYAtas").value = appConfig.posYAtas;
+    document.getElementById("cfgPosYTengah").value = appConfig.posYTengah;
+    document.getElementById("cfgPosYBawah").value = appConfig.posYBawah;
+    document.getElementById("cfgWhiteBg").checked = !!appConfig.useWhiteBg;
+    document.getElementById("cfgStampDate").checked = !!appConfig.stampDate;
+
+    updateItSlipModeUI(appConfig.lastPageCount);
+    renderItTtdPreview();
+    switchItTab("accounts");
+  }
+
+  function renderItAccountTable() {
+    const tbody = document.getElementById("itAccountTableBody");
+    const rows = [
+      { role: "IT Superadmin", badge: "badge-purple", user: appConfig.itUsername, custom: appConfig.itPassCustom },
+      { role: "Admin (Atur Posisi)", badge: "", user: appConfig.adminUsername, custom: appConfig.adminPassCustom },
+      { role: "Pimpinan (Khusus TTD)", badge: "badge-green", user: appConfig.pimpinanUsername, custom: appConfig.pimpinanPassCustom }
+    ];
+    tbody.innerHTML = rows.map(r => `
+      <tr>
+        <td><span class="badge ${r.badge}">${r.role}</span></td>
+        <td><b>${escapeHtml(r.user)}</b></td>
+        <td>${r.custom ? '<span class="badge badge-green">Sudah Diubah (Aman)</span>' : '<span class="badge badge-amber">Password Bawaan</span>'}</td>
+      </tr>
+    `).join("");
+  }
+
+  function updateItSlipModeUI(presetLastCount) {
+    const mode = Number(document.getElementById("cfgSlipMode").value);
+    const wrapTengah = document.getElementById("itWrapYTengah");
+    const wrapBawah = document.getElementById("itWrapYBawah");
+    const lastWrap = document.getElementById("itLastPageWrap");
+    const lastSel = document.getElementById("cfgLastPageCount");
+    const lblAtas = document.getElementById("itLblYAtas");
+
+    if (mode === 1) {
+      lblAtas.innerText = "Posisi Y Slip";
+      wrapTengah.classList.add("hidden");
+      wrapBawah.classList.add("hidden");
+      lastWrap.classList.add("hidden");
+      lastSel.innerHTML = `<option value="1">1 Slip</option>`;
+    } else if (mode === 2) {
+      lblAtas.innerText = "Posisi Y Slip Atas";
+      wrapTengah.classList.add("hidden");
+      wrapBawah.classList.remove("hidden");
+      lastWrap.classList.remove("hidden");
+      lastSel.innerHTML = `<option value="2">2 Slip (Penuh)</option><option value="1">1 Slip (Hanya Atas)</option>`;
+      lastSel.value = (presetLastCount === 1 || presetLastCount === 2) ? String(presetLastCount) : "2";
+    } else {
+      lblAtas.innerText = "Posisi Y Slip Atas";
+      wrapTengah.classList.remove("hidden");
+      wrapBawah.classList.remove("hidden");
+      lastWrap.classList.remove("hidden");
+      lastSel.innerHTML = `<option value="3">3 Slip (Penuh)</option><option value="2">2 Slip (Atas & Tengah)</option><option value="1">1 Slip (Hanya Atas)</option>`;
+      lastSel.value = (presetLastCount >= 1 && presetLastCount <= 3) ? String(presetLastCount) : "3";
+    }
+  }
+
+  function renderItTtdPreview() {
+    if (appConfig.ttdBase64) {
+      const mime = appConfig.ttdType === "jpg" ? "image/jpeg" : "image/png";
+      document.getElementById("itTtdPreview").src = `data:${mime};base64,${appConfig.ttdBase64}`;
+      document.getElementById("itTtdPreviewWrap").classList.remove("hidden");
+      document.getElementById("itTtdEmpty").classList.add("hidden");
+      const kb = Math.round((appConfig.ttdBase64.length * 0.75) / 1024);
+      document.getElementById("itTtdSizeInfo").innerText = `Ukuran tersimpan: ~${kb} KB (${appConfig.ttdType.toUpperCase()})`;
+    } else {
+      document.getElementById("itTtdPreviewWrap").classList.add("hidden");
+      document.getElementById("itTtdEmpty").classList.remove("hidden");
+    }
+  }
+
+  function onItTtdSelected() {
+    const file = document.getElementById("itTtdInput").files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const MAX_W = 600;
+        let targetW = img.naturalWidth;
+        let targetH = img.naturalHeight;
+        if (targetW > MAX_W) {
+          targetH = Math.round(targetH * (MAX_W / targetW));
+          targetW = MAX_W;
+        }
+
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+        ctx.clearRect(0, 0, targetW, targetH);
+        ctx.drawImage(img, 0, 0, targetW, targetH);
+
+        const isPng = file.type.includes("png");
+        let dataUrl = isPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.88);
+        let outType = isPng ? "png" : "jpg";
+
+        if (dataUrl.length > 950000) {
+          const smallW = 420;
+          const smallH = Math.round(targetH * (smallW / targetW));
+          canvas.width = smallW;
+          canvas.height = smallH;
+          ctx.clearRect(0, 0, smallW, smallH);
+          ctx.drawImage(img, 0, 0, smallW, smallH);
+          dataUrl = isPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.85);
+          targetW = smallW;
+          targetH = smallH;
+        }
+
+        appConfig.ttdAspectRatio = targetW > 0 ? (targetH / targetW) : 0.4;
+        appConfig.ttdBase64 = dataUrl.split(",")[1];
+        appConfig.ttdType = outType;
+        renderItTtdPreview();
+        const kb = Math.round((appConfig.ttdBase64.length * 0.75) / 1024);
+        showStatus("itStatusBox", `Gambar TTD berhasil dimuat & dioptimalkan (${targetW}x${targetH} px, ~${kb} KB). Siap disimpan!`, "info");
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function useDemoSignature() {
+    const canvas = document.createElement("canvas");
+    canvas.width = 300;
+    canvas.height = 120;
+    const ctx = canvas.getContext("2d");
+    ctx.strokeStyle = "#0f172a";
+    ctx.lineWidth = 4;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.beginPath();
+    ctx.moveTo(30, 80);
+    ctx.bezierCurveTo(60, 10, 90, 110, 120, 45);
+    ctx.bezierCurveTo(140, 20, 150, 95, 190, 50);
+    ctx.bezierCurveTo(210, 35, 225, 75, 265, 60);
+    ctx.moveTo(45, 95);
+    ctx.lineTo(250, 88);
+    ctx.stroke();
+
+    appConfig.ttdAspectRatio = 120 / 300;
+    appConfig.ttdBase64 = canvas.toDataURL("image/png").split(",")[1];
+    appConfig.ttdType = "png";
+    renderItTtdPreview();
+  }
+
+  function collectItConfig() {
+    const itU = document.getElementById("cfgItUser").value.trim();
+    const admU = document.getElementById("cfgAdminUser").value.trim();
+    const pimU = document.getElementById("cfgPimpinanUser").value.trim();
+
+    if (!itU || !admU || !pimU) {
+      showStatus("itStatusBox", "Username IT, Admin, dan Pimpinan tidak boleh kosong.", "error");
+      return false;
+    }
+    if (new Set([itU, admU, pimU]).size !== 3) {
+      showStatus("itStatusBox", "Username IT, Admin, dan Pimpinan harus berbeda semua!", "error");
+      return false;
+    }
+
+    appConfig.itUsername = itU;
+    appConfig.adminUsername = admU;
+    appConfig.pimpinanUsername = pimU;
+
+    const itP = document.getElementById("cfgItPass").value;
+    if (itP) { appConfig.itPassHash = simpleHash(itP); appConfig.itPassCustom = true; }
+    const admP = document.getElementById("cfgAdminPass").value;
+    if (admP) { appConfig.adminPassHash = simpleHash(admP); appConfig.adminPassCustom = true; }
+    const pimP = document.getElementById("cfgPimpinanPass").value;
+    if (pimP) { appConfig.pimpinanPassHash = simpleHash(pimP); appConfig.pimpinanPassCustom = true; }
+
+    appConfig.periodLabel = document.getElementById("cfgPeriodLabel").value.trim() || "Periode Berjalan";
+    appConfig.slipMode = Number(document.getElementById("cfgSlipMode").value);
+    appConfig.lastPageCount = appConfig.slipMode === 1 ? 1 : Number(document.getElementById("cfgLastPageCount").value);
+    appConfig.ttdWidth = Number(document.getElementById("cfgTtdWidth").value) || 95;
+    appConfig.posX = Number(document.getElementById("cfgPosX").value) || 0;
+    appConfig.posYAtas = Number(document.getElementById("cfgPosYAtas").value) || 0;
+    appConfig.posYTengah = Number(document.getElementById("cfgPosYTengah").value) || 0;
+    appConfig.posYBawah = Number(document.getElementById("cfgPosYBawah").value) || 0;
+    appConfig.useWhiteBg = document.getElementById("cfgWhiteBg").checked;
+    appConfig.stampDate = document.getElementById("cfgStampDate").checked;
+
+    appConfig.isDefault = false;
+    appConfig.updatedAt = Date.now();
+    renderItAccountTable();
+    return true;
+  }
+
+  function itSaveLocal() {
+    if (!collectItConfig()) return;
+    cleanupOldStorage();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
+      document.getElementById("defaultCredsHint").classList.add("hidden");
+      showStatus("itStatusBox", "Seluruh pengaturan IT (Akun & Posisi TTD) tersimpan di browser ini!", "success");
+    } catch (e) {
+      showStatus("itStatusBox", "Memori browser penuh (" + e.message + "). Silakan langsung klik 'Download index.html Siap Pakai' saja!", "error");
+    }
+  }
+
+  function itExportHtml() {
+    if (!collectItConfig()) return;
+    if (!appConfig.ttdBase64) return showStatus("itStatusBox", "Harap upload Gambar TTD Pimpinan di Tab 2 terlebih dahulu.", "error");
+    exportHtmlFile("itStatusBox", "File index.html siap pakai berhasil di-download! Semua settingan Akun, TTD, & Posisi sudah tertanam di dalamnya.");
+  }
+
+  async function onItTestPdfSelected() {
+    const file = document.getElementById("itTestPdfInput").files[0];
+    if (!file) return;
+    itTestPdfName = file.name.replace(/\.pdf$/i, "");
+    itTestPdfBytes = await file.arrayBuffer();
+    showStatus("itStatusBox", `PDF uji coba "${file.name}" dimuat. Silakan klik tombol Grid atau Tes Tempel TTD.`, "info");
+  }
+
+  async function itGenerateGrid() {
+    if (!itTestPdfBytes) return showStatus("itStatusBox", "Pilih contoh PDF di Tab 2 terlebih dahulu.", "error");
+    await generateGridPdf(itTestPdfBytes, itTestPdfName, "itStatusBox");
+  }
+
+  async function itTestRealStamp() {
+    if (!itTestPdfBytes) return showStatus("itStatusBox", "Pilih contoh PDF di Tab 2 terlebih dahulu.", "error");
+    if (!collectItConfig()) return;
+    if (!appConfig.ttdBase64) return showStatus("itStatusBox", "Upload atau pilih TTD Contoh di Tab 2 terlebih dahulu.", "error");
+
+    try {
+      const result = await stampPdfWithConfig(itTestPdfBytes, appConfig, true);
+      downloadPdfBlob(result.bytes, `${itTestPdfName}_TES_TTD_IT.pdf`);
+      showStatus("itStatusBox", "PDF uji coba (Hal. 1) berhasil ditempeli TTD sesuai koordinat!", "success");
+    } catch (e) {
+      showStatus("itStatusBox", "Gagal tes TTD: " + e.message, "error");
+    }
+  }
+
+  /* ==================== 2. DASHBOARD ADMIN ==================== */
+  function openAdminDashboard() {
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("adminSection").classList.remove("hidden");
+    document.getElementById("btnLogout").classList.remove("hidden");
+    const badge = document.getElementById("roleBadge");
+    badge.innerText = `Admin: ${appConfig.adminUsername}`;
+    badge.classList.remove("hidden");
+
+    document.getElementById("admPeriodLabel").value = appConfig.periodLabel || "";
+    document.getElementById("admSlipMode").value = String(appConfig.slipMode);
+    document.getElementById("admTtdWidth").value = appConfig.ttdWidth;
+    document.getElementById("admPosX").value = appConfig.posX;
+    document.getElementById("admPosYAtas").value = appConfig.posYAtas;
+    document.getElementById("admPosYTengah").value = appConfig.posYTengah;
+    document.getElementById("admPosYBawah").value = appConfig.posYBawah;
+    document.getElementById("admWhiteBg").checked = !!appConfig.useWhiteBg;
+    document.getElementById("admStampDate").checked = !!appConfig.stampDate;
+
+    updateAdminSlipModeUI(appConfig.lastPageCount);
+  }
+
+  function updateAdminSlipModeUI(presetLastCount) {
+    const mode = Number(document.getElementById("admSlipMode").value);
+    const wrapTengah = document.getElementById("admWrapYTengah");
+    const wrapBawah = document.getElementById("admWrapYBawah");
+    const lastWrap = document.getElementById("admLastPageWrap");
+    const lastSel = document.getElementById("admLastPageCount");
+    const lblAtas = document.getElementById("admLblYAtas");
+
+    if (mode === 1) {
+      lblAtas.innerText = "Posisi Y Slip";
+      wrapTengah.classList.add("hidden");
+      wrapBawah.classList.add("hidden");
+      lastWrap.classList.add("hidden");
+      lastSel.innerHTML = `<option value="1">1 Slip</option>`;
+    } else if (mode === 2) {
+      lblAtas.innerText = "Posisi Y Slip Atas";
+      wrapTengah.classList.add("hidden");
+      wrapBawah.classList.remove("hidden");
+      lastWrap.classList.remove("hidden");
+      lastSel.innerHTML = `<option value="2">2 Slip (Penuh)</option><option value="1">1 Slip (Hanya Atas)</option>`;
+      lastSel.value = (presetLastCount === 1 || presetLastCount === 2) ? String(presetLastCount) : "2";
+    } else {
+      lblAtas.innerText = "Posisi Y Slip Atas";
+      wrapTengah.classList.remove("hidden");
+      wrapBawah.classList.remove("hidden");
+      lastWrap.classList.remove("hidden");
+      lastSel.innerHTML = `<option value="3">3 Slip (Penuh)</option><option value="2">2 Slip (Atas & Tengah)</option><option value="1">1 Slip (Hanya Atas)</option>`;
+      lastSel.value = (presetLastCount >= 1 && presetLastCount <= 3) ? String(presetLastCount) : "3";
+    }
+  }
+
+  function collectAdminConfig() {
+    const period = document.getElementById("admPeriodLabel").value.trim();
+    if (!period) {
+      showStatus("admStatusBox", "Nama Periode / Bulan wajib diisi (misal: September 2026).", "error");
+      return false;
+    }
+    appConfig.periodLabel = period;
+    appConfig.slipMode = Number(document.getElementById("admSlipMode").value);
+    appConfig.lastPageCount = appConfig.slipMode === 1 ? 1 : Number(document.getElementById("admLastPageCount").value);
+    appConfig.ttdWidth = Number(document.getElementById("admTtdWidth").value) || 95;
+    appConfig.posX = Number(document.getElementById("admPosX").value) || 0;
+    appConfig.posYAtas = Number(document.getElementById("admPosYAtas").value) || 0;
+    appConfig.posYTengah = Number(document.getElementById("admPosYTengah").value) || 0;
+    appConfig.posYBawah = Number(document.getElementById("admPosYBawah").value) || 0;
+    appConfig.useWhiteBg = document.getElementById("admWhiteBg").checked;
+    appConfig.stampDate = document.getElementById("admStampDate").checked;
+    appConfig.updatedAt = Date.now();
+    return true;
+  }
+
+  function admSaveLocal() {
+    if (!collectAdminConfig()) return;
+    cleanupOldStorage();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
+      showStatus("admStatusBox", `Settingan periode "${appConfig.periodLabel}" tersimpan di browser ini!`, "success");
+    } catch (e) {
+      showStatus("admStatusBox", "Gagal menyimpan ke browser (" + e.message + "). Silakan langsung klik 'Download index.html Siap Pakai'.", "error");
+    }
+  }
+
+  function admExportForPimpinan() {
+    if (!collectAdminConfig()) return;
+    exportHtmlFile("admStatusBox", `File index.html untuk periode "${appConfig.periodLabel}" siap dikirim ke Pimpinan!`);
+  }
+
+  async function onAdmPdfSelected() {
+    const file = document.getElementById("admTestPdfInput").files[0];
+    if (!file) return;
+    admPdfName = file.name.replace(/\.pdf$/i, "");
+    admPdfBytes = await file.arrayBuffer();
+    try {
+      const pdfDoc = await PDFLib.PDFDocument.load(admPdfBytes);
+      const pages = pdfDoc.getPages();
+      const sz = pages[0].getSize();
+      document.getElementById("admPdfInfo").innerHTML = `<span class="badge">${pages.length} Halaman</span> &nbsp; Ukuran: ${Math.round(sz.width)} x ${Math.round(sz.height)} pt`;
+      hideAllStatus();
+    } catch (e) {
+      admPdfBytes = null;
+      showStatus("admStatusBox", "Gagal membaca PDF: " + e.message, "error");
+    }
+  }
+
+  async function admGenerateGrid() {
+    if (!admPdfBytes) return showStatus("admStatusBox", "Pilih file PDF di Bagian 2 terlebih dahulu.", "error");
+    await generateGridPdf(admPdfBytes, admPdfName, "admStatusBox");
+  }
+
+  async function admTestSimulationBox() {
+    if (!admPdfBytes) return showStatus("admStatusBox", "Pilih file PDF di Bagian 2 terlebih dahulu.", "error");
+    if (!collectAdminConfig()) return;
+
+    try {
+      const pdfDoc = await PDFLib.PDFDocument.load(admPdfBytes);
+      const font = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+      const targetWidth = appConfig.ttdWidth || 95;
+      const targetHeight = targetWidth * (appConfig.ttdAspectRatio || 0.4);
+
+      let yListFull = [appConfig.posYAtas];
+      if (appConfig.slipMode === 2) yListFull = [appConfig.posYAtas, appConfig.posYBawah];
+      if (appConfig.slipMode === 3) yListFull = [appConfig.posYAtas, appConfig.posYTengah, appConfig.posYBawah];
+
+      const pages = pdfDoc.getPages();
+      const sampleIndices = pages.length > 1 ? [0, pages.length - 1] : [0];
+      const outDoc = await PDFLib.PDFDocument.create();
+
+      for (const idx of sampleIndices) {
+        const page = pages[idx];
+        const isLastPage = (idx === pages.length - 1);
+        const yList = (isLastPage && appConfig.slipMode > 1) ? yListFull.slice(0, appConfig.lastPageCount) : yListFull;
+
+        for (const y of yList) {
+          page.drawRectangle({
+            x: appConfig.posX,
+            y,
+            width: targetWidth,
+            height: targetHeight,
+            borderColor: PDFLib.rgb(0.85, 0.1, 0.1),
+            borderWidth: 1.2,
+            color: appConfig.useWhiteBg ? PDFLib.rgb(1, 1, 1) : PDFLib.rgb(0.95, 0.97, 1),
+            opacity: appConfig.useWhiteBg ? 1 : 0.75
+          });
+          page.drawText("SIMULASI TTD", {
+            x: appConfig.posX + 8,
+            y: y + (targetHeight / 2) - 3,
+            size: 7,
+            font,
+            color: PDFLib.rgb(0.8, 0.1, 0.1)
+          });
+          if (appConfig.stampDate) {
+            page.drawText("Disetujui: DD/MM/YYYY HH:mm", {
+              x: appConfig.posX,
+              y: Math.max(4, y - 9),
+              size: 6.5,
+              font,
+              color: PDFLib.rgb(0.3, 0.3, 0.3)
+            });
+          }
+        }
+        const [copied] = await outDoc.copyPages(pdfDoc, [idx]);
+        outDoc.addPage(copied);
+      }
+
+      downloadPdfBlob(await outDoc.save(), `${admPdfName}_SIMULASI_POSISI.pdf`);
+      showStatus("admStatusBox", "PDF Simulasi (Hal. 1 & Hal. Terakhir) berhasil diunduh!", "success");
+    } catch (e) {
+      showStatus("admStatusBox", "Gagal simulasi posisi: " + e.message, "error");
+    }
+  }
+
+  /* ==================== 3. DASHBOARD PIMPINAN ==================== */
+  function openPimpinanDashboard() {
+    document.getElementById("loginSection").classList.add("hidden");
+    document.getElementById("pimpinanSection").classList.remove("hidden");
+    document.getElementById("btnLogout").classList.remove("hidden");
+    document.getElementById("pimShareCard").classList.add("hidden");
+    const badge = document.getElementById("roleBadge");
+    badge.innerText = `Pimpinan: ${appConfig.pimpinanUsername}`;
+    badge.classList.remove("hidden");
+
+    document.getElementById("pimSummaryPeriod").innerText = appConfig.periodLabel || "-";
+    document.getElementById("pimSummaryMode").innerText = `${appConfig.slipMode} Slip / Halaman`;
+    document.getElementById("pimSummaryLast").innerText = appConfig.slipMode === 1 ? "1 Slip" : `${appConfig.lastPageCount} Slip`;
+
+    const statusEl = document.getElementById("pimpinanTtdStatus");
+    if (appConfig.ttdBase64) {
+      statusEl.innerHTML = `<span class="badge badge-green">Siap Tanda Tangan</span> &nbsp; TTD resmi &amp; posisi slip sudah disiapkan oleh IT dan Admin.`;
+      document.getElementById("btnPimSignAll").disabled = false;
+    } else {
+      statusEl.innerHTML = `<span class="badge badge-amber">Belum Disetting IT</span> &nbsp; Gambar TTD belum ditanam oleh IT.`;
+      document.getElementById("btnPimSignAll").disabled = true;
+    }
+  }
+
+  async function onPimPdfSelected() {
+    const file = document.getElementById("pimPdfInput").files[0];
+    if (!file) return;
+    pimPdfName = file.name.replace(/\.pdf$/i, "");
+    pimPdfBytes = await file.arrayBuffer();
+    document.getElementById("pimShareCard").classList.add("hidden");
+    document.getElementById("shareInfoBox").style.display = "none";
+
+    if (pimOriginalUrl) { URL.revokeObjectURL(pimOriginalUrl); pimOriginalUrl = null; }
+    if (pimSignedUrl) { URL.revokeObjectURL(pimSignedUrl); pimSignedUrl = null; }
+
+    try {
+      const pdfDoc = await PDFLib.PDFDocument.load(pimPdfBytes);
+      const total = pdfDoc.getPages().length;
+      document.getElementById("pimPdfInfo").innerHTML = `<span class="badge">${total} Halaman Terdeteksi</span> &nbsp; File: <b>${escapeHtml(file.name)}</b>`;
+
+      pimOriginalUrl = URL.createObjectURL(new Blob([pimPdfBytes], { type: "application/pdf" }));
+      document.getElementById("btnSwitchOrig").classList.add("hidden");
+      document.getElementById("btnSwitchSigned").classList.add("hidden");
+      document.getElementById("pimPreviewWrap").classList.remove("hidden");
+      document.getElementById("pimPdfFrame").classList.remove("hidden");
+      document.getElementById("btnTogglePreview").innerText = "Sembunyikan Pratinjau";
+
+      showPreviewSource("original");
+      hideAllStatus();
+    } catch (e) {
+      pimPdfBytes = null;
+      document.getElementById("pimPreviewWrap").classList.add("hidden");
+      showStatus("pimStatusBox", "Gagal membaca PDF: " + e.message, "error");
+    }
+  }
+
+  function showPreviewSource(mode) {
+    const frame = document.getElementById("pimPdfFrame");
+    const badge = document.getElementById("pimPreviewModeBadge");
+    if (mode === "signed" && pimSignedUrl) {
+      currentPreviewUrl = pimSignedUrl;
+      frame.src = pimSignedUrl;
+      badge.className = "badge badge-green";
+      badge.innerText = "Pratinjau Sesudah TTD";
+    } else if (pimOriginalUrl) {
+      currentPreviewUrl = pimOriginalUrl;
+      frame.src = pimOriginalUrl;
+      badge.className = "badge badge-amber";
+      badge.innerText = "Pratinjau Sebelum TTD";
+    }
+  }
+
+  function togglePimPreviewFrame() {
+    const frame = document.getElementById("pimPdfFrame");
+    const btn = document.getElementById("btnTogglePreview");
+    if (frame.classList.contains("hidden")) {
+      frame.classList.remove("hidden");
+      btn.innerText = "Sembunyikan Pratinjau";
+    } else {
+      frame.classList.add("hidden");
+      btn.innerText = "Tampilkan Pratinjau";
+    }
+  }
+
+  function openPreviewNewTab() {
+    if (currentPreviewUrl) window.open(currentPreviewUrl, "_blank");
+  }
+
+  async function pimpinanSignAll() {
+    if (!pimPdfBytes) return showStatus("pimStatusBox", "Silakan pilih file PDF slip gaji terlebih dahulu.", "error");
+    if (!appConfig.ttdBase64) return showStatus("pimStatusBox", "Gambar TTD belum disiapkan oleh IT.", "error");
+
+    const btn = document.getElementById("btnPimSignAll");
+    btn.disabled = true;
+    showStatus("pimStatusBox", "Sedang memproses tanda tangan untuk seluruh halaman...", "info");
+
+    try {
+      const result = await stampPdfWithConfig(pimPdfBytes, appConfig, false);
+      lastSignedBytes = result.bytes;
+      lastSignedFilename = `${pimPdfName}_TTD.pdf`;
+      lastApprovedDateStr = result.dateStr;
+      lastApprovedTimeStr = result.timeStr;
+
+      if (pimSignedUrl) URL.revokeObjectURL(pimSignedUrl);
+      pimSignedUrl = URL.createObjectURL(new Blob([lastSignedBytes], { type: "application/pdf" }));
+
+      document.getElementById("btnSwitchOrig").classList.remove("hidden");
+      document.getElementById("btnSwitchSigned").classList.remove("hidden");
+      showPreviewSource("signed");
+
+      downloadPdfBlob(lastSignedBytes, lastSignedFilename);
+      showStatus("pimStatusBox", `Selesai! ${result.totalSlips} slip gaji pada ${result.totalPages} halaman sudah ditandatangani & diunduh.`, "success");
+
+      document.getElementById("signedFilenameLabel").innerText = lastSignedFilename;
+      document.getElementById("shareInfoBox").style.display = "none";
+      document.getElementById("pimShareCard").classList.remove("hidden");
+    } catch (e) {
+      showStatus("pimStatusBox", "Terjadi kesalahan: " + e.message, "error");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function shareSignedPdf() {
+    if (!lastSignedBytes) return;
+    const file = new File([lastSignedBytes], lastSignedFilename, { type: "application/pdf" });
+    const shareText = `Slip Gaji Periode ${appConfig.periodLabel || "-"} (${lastSignedFilename}) telah disetujui dan ditandatangani pada ${lastApprovedDateStr} pukul ${lastApprovedTimeStr}.`;
+
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          title: lastSignedFilename,
+          text: shareText,
+          files: [file]
+        });
+        showStatus("shareInfoBox", "Berhasil membuka menu Bagikan perangkat.", "success");
+      } catch (e) {
+        if (e.name !== "AbortError") {
+          showStatus("shareInfoBox", "Gagal membuka menu Bagikan: " + e.message, "error");
+        }
+      }
+    } else {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(shareText);
+        }
+      } catch (e) {}
+      showStatus(
+        "shareInfoBox",
+        `Browser pada perangkat ini tidak mendukung Share lampiran langsung (biasa terjadi pada mode file:// di laptop). File "${lastSignedFilename}" sudah ada di folder Download Anda dan keterangan persetujuan sudah disalin—silakan langsung kirim file tersebut ke aplikasi tujuan Anda.`,
+        "info"
+      );
+    }
+  }
+
+  function redownloadSignedPdf() {
+    if (!lastSignedBytes) return;
+    downloadPdfBlob(lastSignedBytes, lastSignedFilename);
+  }
+
+  /* ==================== MESIN PDF & UTILITAS ==================== */
+  async function generateGridPdf(pdfBytes, baseName, statusBoxId) {
+    try {
+      const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
+      const firstPage = pdfDoc.getPages()[0];
+      const { width, height } = firstPage.getSize();
+      const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+
+      for (let x = 0; x <= width; x += 25) {
+        const isMajor = x % 50 === 0;
+        firstPage.drawLine({ start: { x, y: 0 }, end: { x, y: height }, thickness: isMajor ? 0.6 : 0.25, color: PDFLib.rgb(0.85, 0.2, 0.2), opacity: isMajor ? 0.5 : 0.25 });
+        if (isMajor) firstPage.drawText(`X:${x}`, { x: x + 2, y: 12, size: 7, font, color: PDFLib.rgb(0.8, 0.1, 0.1) });
+      }
+      for (let y = 0; y <= height; y += 25) {
+        const isMajor = y % 50 === 0;
+        firstPage.drawLine({ start: { x: 0, y }, end: { x: width, y }, thickness: isMajor ? 0.6 : 0.25, color: PDFLib.rgb(0.1, 0.3, 0.85), opacity: isMajor ? 0.5 : 0.25 });
+        if (isMajor) firstPage.drawText(`Y:${y}`, { x: 8, y: y + 2, size: 7, font, color: PDFLib.rgb(0.1, 0.2, 0.8) });
+      }
+
+      const gridDoc = await PDFLib.PDFDocument.create();
+      const [copied] = await gridDoc.copyPages(pdfDoc, [0]);
+      gridDoc.addPage(copied);
+      downloadPdfBlob(await gridDoc.save(), `${baseName}_GRID.pdf`);
+      showStatus(statusBoxId, "Grid Hal. 1 berhasil diunduh.", "info");
+    } catch (e) {
+      showStatus(statusBoxId, "Gagal membuat grid: " + e.message, "error");
+    }
+  }
+
+  async function stampPdfWithConfig(pdfBytes, cfg, onlyFirstPage) {
+    const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
+    const bin = atob(cfg.ttdBase64);
+    const ttdArr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) ttdArr[i] = bin.charCodeAt(i);
+
+    const ttdImage = cfg.ttdType === "jpg"
+      ? await pdfDoc.embedJpg(ttdArr.buffer)
+      : await pdfDoc.embedPng(ttdArr.buffer);
+
+    const targetWidth = cfg.ttdWidth || 95;
+    const scale = targetWidth / ttdImage.width;
+    const targetHeight = ttdImage.height * scale;
+
+    let yListFull = [cfg.posYAtas];
+    if (cfg.slipMode === 2) yListFull = [cfg.posYAtas, cfg.posYBawah];
+    if (cfg.slipMode === 3) yListFull = [cfg.posYAtas, cfg.posYTengah, cfg.posYBawah];
+
+    const font = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+    const now = new Date();
+    const dateStr = now.toLocaleDateString('id-ID');
+    const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    const tglText = `Disetujui: ${dateStr} ${timeStr}`;
+
+    const pages = pdfDoc.getPages();
+    const loopCount = onlyFirstPage ? 1 : pages.length;
+    let totalSlips = 0;
+
+    for (let i = 0; i < loopCount; i++) {
+      const page = pages[i];
+      const isLastPage = !onlyFirstPage && (i === pages.length - 1);
+      const yList = (isLastPage && cfg.slipMode > 1) ? yListFull.slice(0, cfg.lastPageCount) : yListFull;
+
+      for (const y of yList) {
+        if (cfg.useWhiteBg) {
+          page.drawRectangle({
+            x: cfg.posX - 4,
+            y: y - (cfg.stampDate ? 12 : 2),
+            width: targetWidth + 8,
+            height: targetHeight + (cfg.stampDate ? 16 : 6),
+            color: PDFLib.rgb(1, 1, 1),
+          });
+        }
+        page.drawImage(ttdImage, { x: cfg.posX, y, width: targetWidth, height: targetHeight });
+        if (cfg.stampDate) {
+          page.drawText(tglText, { x: cfg.posX, y: Math.max(4, y - 9), size: 6.5, font, color: PDFLib.rgb(0.25, 0.25, 0.25) });
+        }
+        totalSlips++;
+      }
+    }
+
+    if (onlyFirstPage && pages.length > 1) {
+      const testDoc = await PDFLib.PDFDocument.create();
+      const [first] = await testDoc.copyPages(pdfDoc, [0]);
+      testDoc.addPage(first);
+      return { bytes: await testDoc.save(), totalPages: 1, totalSlips, dateStr, timeStr };
+    }
+
+    return { bytes: await pdfDoc.save(), totalPages: pages.length, totalSlips, dateStr, timeStr };
+  }
+
+  function exportHtmlFile(statusBoxId, successMsg) {
+    cleanupOldStorage();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig)); } catch (e) {}
+
+    const safeJson = JSON.stringify(appConfig, null, 2).replace(/</g, "\\u003c");
+    const newHtml = CLEAN_HTML_SNAPSHOT.replace(
+      /(<script id="embedded-config" type="application\/json">)[\s\S]*?(<\/script>)/,
+      (_, openTag, closeTag) => `${openTag}\n${safeJson}\n${closeTag}`
+    );
+
+    const blob = new Blob([newHtml], { type: "text/html;charset=utf-8" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "index.html";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    showStatus(statusBoxId, successMsg, "success");
+  }
+
+  function downloadPdfBlob(bytes, filename) {
+    const blob = new Blob([bytes], { type: "application/pdf" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  function showStatus(boxId, msg, type) {
+    const box = document.getElementById(boxId);
+    box.className = `status-box status-${type}`;
+    box.innerText = msg;
+    box.style.display = "block";
+  }
+
+  function hideAllStatus() {
+    document.getElementById("loginError").style.display = "none";
+    document.getElementById("itStatusBox").style.display = "none";
+    document.getElementById("admStatusBox").style.display = "none";
+    document.getElementById("pimStatusBox").style.display = "none";
+  }
+</script>
+
+</body>
+</html>
